@@ -1,0 +1,1246 @@
+{
+  "schema": 1,
+  "owner": "yuwenhua653",
+  "source_path": "device/xiaomi/sm8850-common",
+  "source_head": "98310d6cb945d6ca3d76a8bf2932dc83b0f65b0a",
+  "source_github_origin": null,
+  "history_exported": false,
+  "files": {
+    "Android.bp": {
+      "sha256": "a9588b2bb25a1eac509659ad9fbf9ca9a19dc7e68f0280aeca7dcef723a0870e",
+      "blob": "bfabe0e435a70b25a946c2f70fab3f93a1bfb011",
+      "mode": "100644",
+      "size": 1682
+    },
+    "BoardConfigCommon.mk": {
+      "sha256": "fcdf986c00c5a4939821480b73ce675650b6a529b5eeeef60aecc033dfbe9d77",
+      "blob": "5fa081b7eeb1ffa9038f58e30e6b4d50d66dc0f8",
+      "mode": "100644",
+      "size": 6725
+    },
+    "README.md": {
+      "sha256": "82123e98cd4da7c5d9eb34b63b842a085f2cf259c15b8b88d3fd2fbfc9f45289",
+      "blob": "b0002621342b792fde5725387d52bdb9942cfb2d",
+      "mode": "100644",
+      "size": 158
+    },
+    "aidl/hypsys/Android.bp": {
+      "sha256": "e294502870df6a4ad66a7666776c6d085776288b48d5b276875c669b43696e94",
+      "blob": "0315e4591bfee9a3da5003ac010cf03466cd179f",
+      "mode": "100644",
+      "size": 481
+    },
+    "aidl/hypsys/service.cpp": {
+      "sha256": "92566a9230dc5931523d063ba35b1d68996f3e974bd608cfeaf2335ce5b507cd",
+      "blob": "7dca999fa225a05ca3e5d836b5ad91099d6fb787",
+      "mode": "100644",
+      "size": 3328
+    },
+    "aidl/hypsys/xiaomi.system.hypsys.common-service.rc": {
+      "sha256": "cdb0f8dee4c69d410ef4a2da8ab5e1a5f7ae8f41b2193b49d3ab285af43790b2",
+      "blob": "3bf78d48b41addaf34cd681cc274f7d90b11e0b2",
+      "mode": "100644",
+      "size": 290
+    },
+    "aidl/hypsys/xiaomi.system.hypsys.common-service.xml": {
+      "sha256": "351efef9266e169be494377fb0bae2671638f61bcf89ebd7fdd72fef7a5938b1",
+      "blob": "b26b263e79fcc5dbcd5e411b1058cd72b8e6888b",
+      "mode": "100644",
+      "size": 227
+    },
+    "aidl/micharge/Android.bp": {
+      "sha256": "0a8d470497e56f4c496260c68d2e18de2a79e831aca72673b6ff19bca263b5c6",
+      "blob": "c38cd00c5274e7716fd857eb5280b030278bd707",
+      "mode": "100644",
+      "size": 490
+    },
+    "aidl/micharge/service.cpp": {
+      "sha256": "fcfd110dea752f3aa8b35dd6a257582ff3cc8a8cecb72d982505691ae2b54f66",
+      "blob": "f5525419ebb38e42fe0cd79bc66ebf29fc19bbf0",
+      "mode": "100644",
+      "size": 10003
+    },
+    "aidl/micharge/vendor.xiaomi.hardware.micharge-service-dummy.rc": {
+      "sha256": "e5c01bdd5b9d55f8893a3bf1b427ff225ecf2f64a94441b9b33c35bfd912d2fb",
+      "blob": "1b4a2f1f7aa787f443530a6bdbba0b48bda334dc",
+      "mode": "100644",
+      "size": 243
+    },
+    "aidl/micharge/vendor.xiaomi.hardware.micharge-service-dummy.xml": {
+      "sha256": "dea98a4dde159ca855f9203e41c597470ffde31ca174466cc7001c16a07cc1f8",
+      "blob": "f135a9966d6170c7cf15206eaa389d0260ac04b6",
+      "mode": "100644",
+      "size": 211
+    },
+    "alsd/Android.bp": {
+      "sha256": "51061ecd33b9ce5bc7aa7c95a49eec278d3bb40d331af3eff3ab0eab4b747816",
+      "blob": "03b739c9d6e9cb510cfcbdd169e0c57de90261e1",
+      "mode": "100644",
+      "size": 357
+    },
+    "alsd/alsd.cpp": {
+      "sha256": "531b28dc303c14aa272c030028ef1ed12887bee7ed88a8baa83db049b807c742",
+      "blob": "657798f96b1a45fb71b17772ba179a85a802b691",
+      "mode": "100644",
+      "size": 3730
+    },
+    "alsd/alsd.rc": {
+      "sha256": "930512348b384c515a57d1477d7f7ee77596996e89df9eaa70e2aec7ddaf0478",
+      "blob": "19d37e5da1e41f7e04237f59c47a6cb7c88f4e90",
+      "mode": "100644",
+      "size": 187
+    },
+    "common.mk": {
+      "sha256": "fdd06e334415d7155e77b58146d800d698de3c357a96a4189015e5102b035fbb",
+      "blob": "19a1505bcbd2bbb9c1226501c381b7ba96e50e1d",
+      "mode": "100644",
+      "size": 20130
+    },
+    "configs/audio/audio_effects_config.xml": {
+      "sha256": "d7259b8136659b06ce325b08a95efe1ede475ab64fb59bb536e99fc468303ac9",
+      "blob": "7c24e6c89e9ac21c76100d254ab16071ddf34f44",
+      "mode": "100644",
+      "size": 7594
+    },
+    "configs/audio/audio_module_config_primary.xml": {
+      "sha256": "7e1ea56b9d58ec348b639e90e653aba3770757b25efcdeb86371a10b7bc451da",
+      "blob": "a6c3abe63ff0911bcb67544f10e55d5e3ae758b3",
+      "mode": "100644",
+      "size": 29499
+    },
+    "configs/audio/audio_policy_configuration.xml": {
+      "sha256": "d4135790975f357d5d49e1b171ab02b38a6764e3bd91250802c0d893a89c859c",
+      "blob": "2b6c5a937214c476e305fc384e3a77626ee03ee6",
+      "mode": "100644",
+      "size": 6665
+    },
+    "configs/config.fs": {
+      "sha256": "6e8e3d6224c3302721a21a7d2ebcf4af819fb98133b18db1074ebe6be1c8c35a",
+      "blob": "758b163fbbcee104269b4081aab3f44d991683aa",
+      "mode": "100644",
+      "size": 4645
+    },
+    "configs/perf/perfconfigstore.xml": {
+      "sha256": "cb3d6fb6147ee2504235f27ee69df8bdc49137e6a55052e58d440e780dcfe746",
+      "blob": "5c561dfe4fe14b6e95b4dc77e67a115d3c1363df",
+      "mode": "100644",
+      "size": 837
+    },
+    "configs/perf/qapeconfigstore.xml": {
+      "sha256": "27d25967cae54db6b8bb42e22b11d45c44a5d0f6a87fa18eb1ed9e8fe6aa1728",
+      "blob": "4ce8982d691b1403d02fd9babd436e1166fe7749",
+      "mode": "100644",
+      "size": 402
+    },
+    "configs/profiles/task_profiles.json": {
+      "sha256": "2312d7f41ba6a9317f46b080d05d46702bcc9aa63f7bde9619a7bdfec0622ff0",
+      "blob": "3bd90b7757d84da96e6bc138884d71b6750766a1",
+      "mode": "100644",
+      "size": 509
+    },
+    "configs/properties/odm.prop": {
+      "sha256": "5e0d80c87fc3398ef9b93b72abec94e96839de5ad2c0794f038c69e26e14f9cd",
+      "blob": "deb7d4690320c6a4517fd46d4ce92102ee8b47b3",
+      "mode": "100644",
+      "size": 3909
+    },
+    "configs/properties/product.prop": {
+      "sha256": "4b317db022799bf5a8b4a7ed8a42104203d718e712fac5b5eafe654460aac175",
+      "blob": "f67e3ac6536319ef6195cb045741ffd65488ef58",
+      "mode": "100644",
+      "size": 916
+    },
+    "configs/properties/system.prop": {
+      "sha256": "5753c696d08fb0256cc8399eb4aecc015d3cd2a02ba8aabb29311b1d986cfcb3",
+      "blob": "68a1608430e31874deab269e94af244d8c1f9ace",
+      "mode": "100644",
+      "size": 840
+    },
+    "configs/properties/system_ext.prop": {
+      "sha256": "5e188aa958fe37bcff399f6c015c1361fb024512f0e27421f9f362be08a256a5",
+      "blob": "f4704bb49f444afb47671a3a2c75437767125724",
+      "mode": "100644",
+      "size": 545
+    },
+    "configs/properties/vendor.prop": {
+      "sha256": "5f2f8f6ed4b1357d494f7d29e6c6498629482d60c28fcfd663dce9f412ed046b",
+      "blob": "084d92f1d41bd0c246240ef4dd1ecb888441c636",
+      "mode": "100644",
+      "size": 9844
+    },
+    "configs/vintf/compatibility_matrix.device.xml": {
+      "sha256": "30cfa64f0fefbc0f0f05565065b67e7c320e38d3ce2f7c6f46c2d304b47e1d23",
+      "blob": "01f498577d5c4bda3535dc4a07b4cf11d6a5804c",
+      "mode": "100644",
+      "size": 773
+    },
+    "configs/vintf/compatibility_matrix.xiaomi.xml": {
+      "sha256": "d59cc7857b43d726706faf6a0950aa1374ecddcfa8de77d7305d72949da8dc5b",
+      "blob": "4900ec7d027e1ebde71dc8997ab06e1d79bf9747",
+      "mode": "100644",
+      "size": 6885
+    },
+    "configs/vintf/manifest_canoe.xml": {
+      "sha256": "8f5cac14724c671ee9a687811188de5eda17db299342f2f0e86f303e6c994d72",
+      "blob": "fc020b3c9bd884ec92cdc3bd26c6359c0cb159af",
+      "mode": "100644",
+      "size": 206
+    },
+    "configs/vintf/manifest_xiaomi.xml": {
+      "sha256": "1f30e31ccca68e37791c8f5f14ea4c21d398a5e101080f9187c1d63873a602f2",
+      "blob": "22b158a023621a1e0e1a5ce82621119d093c44d7",
+      "mode": "100644",
+      "size": 201
+    },
+    "extract-files.py": {
+      "sha256": "bbd08d56bf4821fb41da0e77cbe969adb1b8fcd78f82dae40b27ad8cd9939d90",
+      "blob": "8c57b16334e4beb35d0e2c25d93b15cdb8385c01",
+      "mode": "100755",
+      "size": 4950
+    },
+    "interfaces/citsensors/Android.bp": {
+      "sha256": "2dbaa5b8e4a97e77443bffbdc0105288e4bd7885bf9c5bb1d023b29282e51685",
+      "blob": "1b25b04b520b342580222e76192b031b028ec6aa",
+      "mode": "100644",
+      "size": 601
+    },
+    "interfaces/citsensors/aidl_api/vendor.xiaomi.sensor.citsensorservice/1/.hash": {
+      "sha256": "71ccd7cf87a920ccea045e2f818bc6ab5d604fe76b5d4d87417634b624555f16",
+      "blob": "2622ef5888c87cd059f09fc49b78a40840a99b95",
+      "mode": "100644",
+      "size": 41
+    },
+    "interfaces/citsensors/aidl_api/vendor.xiaomi.sensor.citsensorservice/1/vendor/xiaomi/sensor/citsensorservice/ICitSensorService.aidl": {
+      "sha256": "3bcc22bcaf33b6eb757987ffcc1ebc2645b8451128f819455684e403017541eb",
+      "blob": "4b700437cb8efc28ae26e9c5a7d1a5b598fdc17b",
+      "mode": "100644",
+      "size": 831
+    },
+    "interfaces/citsensors/aidl_api/vendor.xiaomi.sensor.citsensorservice/current/vendor/xiaomi/sensor/citsensorservice/ICitSensorService.aidl": {
+      "sha256": "bd18669bf8381963aa480896f1261057c27c37d3623fdae2871b0929aba484c1",
+      "blob": "dc89e5451d368165d09280ba979ab62b755583f6",
+      "mode": "100644",
+      "size": 1889
+    },
+    "interfaces/citsensors/vendor/xiaomi/sensor/citsensorservice/ICitSensorService.aidl": {
+      "sha256": "3bcc22bcaf33b6eb757987ffcc1ebc2645b8451128f819455684e403017541eb",
+      "blob": "4b700437cb8efc28ae26e9c5a7d1a5b598fdc17b",
+      "mode": "100644",
+      "size": 831
+    },
+    "interfaces/hypsys/Android.bp": {
+      "sha256": "8522ff34d8615cef0811a8086cd377790264ccab76df1d2b24a6f12feb1b81e0",
+      "blob": "9ab65b20de075f79e75b12123b117ba65c1fb0bf",
+      "mode": "100644",
+      "size": 582
+    },
+    "interfaces/hypsys/aidl_api/xiaomi.system.hypsys.common/1/.hash": {
+      "sha256": "9b3a9eae28cbe3405023ff429d1d1c394c5945350c5a49a2a5a29533f798b6ee",
+      "blob": "50137993c925e95c40793eec481e3a7cf653f089",
+      "mode": "100644",
+      "size": 41
+    },
+    "interfaces/hypsys/aidl_api/xiaomi.system.hypsys.common/1/xiaomi/system/hypsys/common/IHypSysSsi.aidl": {
+      "sha256": "65a1d354df74352de878b3d96b0947899759bb1a2bb8f43a6831ea65639b66ae",
+      "blob": "417158bd4acd5e1edfdc2125d593acde1818fc62",
+      "mode": "100644",
+      "size": 1816
+    },
+    "interfaces/hypsys/aidl_api/xiaomi.system.hypsys.common/1/xiaomi/system/hypsys/common/IHypSysSsiIntl.aidl": {
+      "sha256": "9c2eae62ca22c7695b7895217754ac48f037f279aff6128e909edf5a257aac5b",
+      "blob": "483a604c0bedbb4b8ea7a1849ced616602d69ffa",
+      "mode": "100644",
+      "size": 1317
+    },
+    "interfaces/hypsys/aidl_api/xiaomi.system.hypsys.common/current/xiaomi/system/hypsys/common/IHypSysSsi.aidl": {
+      "sha256": "65a1d354df74352de878b3d96b0947899759bb1a2bb8f43a6831ea65639b66ae",
+      "blob": "417158bd4acd5e1edfdc2125d593acde1818fc62",
+      "mode": "100644",
+      "size": 1816
+    },
+    "interfaces/hypsys/aidl_api/xiaomi.system.hypsys.common/current/xiaomi/system/hypsys/common/IHypSysSsiIntl.aidl": {
+      "sha256": "9c2eae62ca22c7695b7895217754ac48f037f279aff6128e909edf5a257aac5b",
+      "blob": "483a604c0bedbb4b8ea7a1849ced616602d69ffa",
+      "mode": "100644",
+      "size": 1317
+    },
+    "interfaces/hypsys/xiaomi/system/hypsys/common/IHypSysSsi.aidl": {
+      "sha256": "d96b9ca68302530efd9bffe90312bd65519e3df09ed6c9e34cdc563d21979417",
+      "blob": "58a9e49f3aac11e4f04e4f18e9221e77d175e504",
+      "mode": "100644",
+      "size": 746
+    },
+    "interfaces/hypsys/xiaomi/system/hypsys/common/IHypSysSsiIntl.aidl": {
+      "sha256": "4b1d356d6d6d3d7d45511f0ca5f1a2ed2094410bf2a77c0dada3be20db1938b2",
+      "blob": "489ab6f9b648500cb062030743657bc78608f9cf",
+      "mode": "100644",
+      "size": 235
+    },
+    "interfaces/micharge/Android.bp": {
+      "sha256": "ec99df6ad3b0a68d08847b40c4b21fc3566a5a3f91d212d1b6f1fb031afcaab7",
+      "blob": "8f1f477cbe72c842616abe1af600314adc091deb",
+      "mode": "100644",
+      "size": 662
+    },
+    "interfaces/micharge/aidl_api/vendor.xiaomi.hardware.micharge/1/.hash": {
+      "sha256": "61c30c013f6ad3444b61bb9aac81cf4541fe9634a86f569afc1a6e32e298546a",
+      "blob": "35b6a573747e6e49351e175d60b7a9a77bf7bdfa",
+      "mode": "100644",
+      "size": 41
+    },
+    "interfaces/micharge/aidl_api/vendor.xiaomi.hardware.micharge/1/vendor/xiaomi/hardware/micharge/IMiCharge.aidl": {
+      "sha256": "1444161befecd22884fb675cada784d4a74eacb1f1fe8c3ecf7577efd2224bbc",
+      "blob": "172582fa7f74ad0511cb5c4929c2c4263b01364f",
+      "mode": "100644",
+      "size": 2933
+    },
+    "interfaces/micharge/aidl_api/vendor.xiaomi.hardware.micharge/2/.hash": {
+      "sha256": "ba9174f0702ed5804da6f4d99fbfbcc247c6a76534ac883d3c66744b7bea830e",
+      "blob": "50c56ceda305f131d8de8479ed4175a80d2b2799",
+      "mode": "100644",
+      "size": 41
+    },
+    "interfaces/micharge/aidl_api/vendor.xiaomi.hardware.micharge/2/vendor/xiaomi/hardware/micharge/IMiCharge.aidl": {
+      "sha256": "ff80a373ec54e93fae1d77f741defd75f9b5ffe8744240576bbc2eac80ae3984",
+      "blob": "5bc6dd18238bfc0e931ed0e73ed6f4d99b78550d",
+      "mode": "100644",
+      "size": 3218
+    },
+    "interfaces/micharge/aidl_api/vendor.xiaomi.hardware.micharge/current/vendor/xiaomi/hardware/micharge/IMiCharge.aidl": {
+      "sha256": "ff80a373ec54e93fae1d77f741defd75f9b5ffe8744240576bbc2eac80ae3984",
+      "blob": "5bc6dd18238bfc0e931ed0e73ed6f4d99b78550d",
+      "mode": "100644",
+      "size": 3218
+    },
+    "interfaces/micharge/vendor/xiaomi/hardware/micharge/IMiCharge.aidl": {
+      "sha256": "cf7c3d09ab254862904e274920f848c40fdebba05784a7df751240deeca40f16",
+      "blob": "60d2784bdd42477c78e0ee6f726b5c58cf80ceda",
+      "mode": "100644",
+      "size": 2247
+    },
+    "interfaces/touchfeature/Android.bp": {
+      "sha256": "bc8d0a57a3f750c4c186cd765095f57135a97bfb5507538eb3a596d82bf4aedb",
+      "blob": "4edfbf613226ff6a9d9f45adaf0f68cf3cd29b1e",
+      "mode": "100644",
+      "size": 585
+    },
+    "interfaces/touchfeature/aidl_api/vendor.xiaomi.hw.touchfeature/1/.hash": {
+      "sha256": "91549b05449545ac47d336402f81df4412de8fae0eae73ddac79e047dd8aeb4f",
+      "blob": "f6057aadf97c069637de0782b745713d2501ac47",
+      "mode": "100644",
+      "size": 41
+    },
+    "interfaces/touchfeature/aidl_api/vendor.xiaomi.hw.touchfeature/1/vendor/xiaomi/hw/touchfeature/ITouchFeature.aidl": {
+      "sha256": "726755bf59ae185681cab9d4dfd4ce1b542dc8945b33c9b2d4f956eaaa0119ae",
+      "blob": "33021e78951ad09adbe08a9f5515879a19709424",
+      "mode": "100644",
+      "size": 2114
+    },
+    "interfaces/touchfeature/aidl_api/vendor.xiaomi.hw.touchfeature/1/vendor/xiaomi/hw/touchfeature/ITouchFeatureCallback.aidl": {
+      "sha256": "81251ddeaeb00f2b8e3ce6166ddddefb246d3efd7d183880702f330f3f6d165c",
+      "blob": "40c8d3fc3c12d1630e58cf3f349f37d64410729d",
+      "mode": "100644",
+      "size": 1362
+    },
+    "interfaces/touchfeature/aidl_api/vendor.xiaomi.hw.touchfeature/current/vendor/xiaomi/hw/touchfeature/ITouchFeature.aidl": {
+      "sha256": "726755bf59ae185681cab9d4dfd4ce1b542dc8945b33c9b2d4f956eaaa0119ae",
+      "blob": "33021e78951ad09adbe08a9f5515879a19709424",
+      "mode": "100644",
+      "size": 2114
+    },
+    "interfaces/touchfeature/aidl_api/vendor.xiaomi.hw.touchfeature/current/vendor/xiaomi/hw/touchfeature/ITouchFeatureCallback.aidl": {
+      "sha256": "81251ddeaeb00f2b8e3ce6166ddddefb246d3efd7d183880702f330f3f6d165c",
+      "blob": "40c8d3fc3c12d1630e58cf3f349f37d64410729d",
+      "mode": "100644",
+      "size": 1362
+    },
+    "interfaces/touchfeature/vendor/xiaomi/hw/touchfeature/ITouchFeature.aidl": {
+      "sha256": "fd97bac113c80d7b0107fc4d26f839ab927b37dec3569f7ea9a2b102309093ae",
+      "blob": "1cf2a748839d8ce74daf601a82c2c1eee374f422",
+      "mode": "100644",
+      "size": 1061
+    },
+    "interfaces/touchfeature/vendor/xiaomi/hw/touchfeature/ITouchFeatureCallback.aidl": {
+      "sha256": "5301f4ffe2f36ab3e8e9935cf9dbfe318a67c88e23c4ad67c27dba62c8190e84",
+      "blob": "054c20eaa20c2868275c63def79d7e77453bb1ce",
+      "mode": "100644",
+      "size": 280
+    },
+    "misound/Android.bp": {
+      "sha256": "76e4bec27585e24cf1954158209749f7dbcb830181fd76382c7933525bbfbfb6",
+      "blob": "3c2126bad8001d2c0e4ad7481893757583b92f1c",
+      "mode": "100644",
+      "size": 726
+    },
+    "misound/AndroidManifest.xml": {
+      "sha256": "aa10eb3d6090d705434d1b2904f03d071854bf02534fedf5781f046f10c5c29f",
+      "blob": "ef35ae111fb4c06e2d4d5d4562df2340f891a73c",
+      "mode": "100644",
+      "size": 908
+    },
+    "misound/preinstalled-packages-platform-misound.xml": {
+      "sha256": "b6ee5f3f0ebc02c18adcd33de1b66e0db373e0622805430ab60b0b55c9745f5b",
+      "blob": "d225229603979c8ea9d8c56e62735abef699cd32",
+      "mode": "100644",
+      "size": 506
+    },
+    "misound/res/raw/earpiece_eq_defaults.json": {
+      "sha256": "d81f182641b27c9a72b5fdc3f0c6c0fb81c10726566790b7f9641f13f90e5845",
+      "blob": "c95bc1e2070d9ba5894160c162170dc1a9ef4d43",
+      "mode": "100644",
+      "size": 854
+    },
+    "misound/res/values/strings.xml": {
+      "sha256": "8bb0007808e5b381e688be1af877da249513964b95f1a2a593370debbe566e7b",
+      "blob": "db8192f5a85c16824554cf41eb6eea160c9692b2",
+      "mode": "100644",
+      "size": 1257
+    },
+    "misound/src/com/nullcode/misound/xiaomi/BootCompletedReceiver.kt": {
+      "sha256": "64939ebc5618fc394fb48f69ef91f51570c0b204a9d421302f8af89c7f436f5c",
+      "blob": "d7bb1541c3d76c468acfefac7bdeb1e248d0f220",
+      "mode": "100644",
+      "size": 966
+    },
+    "misound/src/com/nullcode/misound/xiaomi/EarpieceBassEffect.kt": {
+      "sha256": "fe676daaf7ddb7dd49ba8a4b346f8d52cd864739a7d5f94d161dbbe3546c188d",
+      "blob": "456fe083082bcdd7c330313955cb7a971fa75ad0",
+      "mode": "100644",
+      "size": 10422
+    },
+    "misound/src/com/nullcode/misound/xiaomi/EqBands.kt": {
+      "sha256": "1fc66226756cb6d93cb747df7b16438fb980394c54541a968fb1c42e69ecb216",
+      "blob": "69cf2c2ab63560be6b6e6d63dd3e75ba21fcaf56",
+      "mode": "100644",
+      "size": 22632
+    },
+    "misound/src/com/nullcode/misound/xiaomi/MiSoundAudioEffect.kt": {
+      "sha256": "f7368b8191a9a5c5ebd7b9640e4ca5b0a9221f877f5ee768f94d3049e10ce92b",
+      "blob": "6fef6993ef8087dee9a9f0906e11683f109fb453",
+      "mode": "100644",
+      "size": 3014
+    },
+    "misound/src/com/nullcode/misound/xiaomi/MiSoundConstants.kt": {
+      "sha256": "e7af1dcf798c16a93de9a87a4ca45e60413c3315cffdb4d0a4716492830a98be",
+      "blob": "e60f0131c3c2d103d0e6a34318706da719bd4bd2",
+      "mode": "100644",
+      "size": 9163
+    },
+    "misound/src/com/nullcode/misound/xiaomi/MiSoundController.kt": {
+      "sha256": "1340f28a32effd37d9f0a192e0a0269b2f28d690e78c6ae113b722db26cde6e0",
+      "blob": "7d04f29509266ec12de63e34f8029e87d7757b14",
+      "mode": "100644",
+      "size": 12081
+    },
+    "misound/src/com/nullcode/misound/xiaomi/MiSoundEqController.kt": {
+      "sha256": "dbefd6175b25fef8931d996a78eab1219464e0896a7a6ed3d76f475fc38d0fdb",
+      "blob": "9c2eebdb578fbbd6988c560ba1f75914c11198db",
+      "mode": "100644",
+      "size": 15225
+    },
+    "misound/src/com/nullcode/misound/xiaomi/MiSoundEqEngine.kt": {
+      "sha256": "ee37ceb1abc6686dea0a0cd532fb2d6ba3936e7a368b04d2c4f598a248231f40",
+      "blob": "2faf49404ab03fb49a90ae9b81c374878bc0095d",
+      "mode": "100644",
+      "size": 6545
+    },
+    "misound/src/com/nullcode/misound/xiaomi/RouteProfiles.kt": {
+      "sha256": "d2f8a18584504542bf52103fc544e12fcf09133c0d17b53c66580c8d3c1afa75",
+      "blob": "06803fa2e366a0f3bf532869076f0c480c8df6c0",
+      "mode": "100644",
+      "size": 15318
+    },
+    "overlays/CarrierConfigOverlayXiaomi/Android.bp": {
+      "sha256": "ad502783e03ad50f36e0b9807e8c7aba74799a1acb8b16602f21298b93c9a5ee",
+      "blob": "4803f466113c80bfa2fbe952a50efce9eb7b71d8",
+      "mode": "100644",
+      "size": 226
+    },
+    "overlays/CarrierConfigOverlayXiaomi/AndroidManifest.xml": {
+      "sha256": "848170aa1d8a0336600e1227d56c76d97adbaca56d457affcca82bfc724d441f",
+      "blob": "e46d8b3ca0e0449867201dc9991f791249dd1e1a",
+      "mode": "100644",
+      "size": 412
+    },
+    "overlays/CarrierConfigOverlayXiaomi/res/xml/vendor.xml": {
+      "sha256": "3c5ac92a1d815d7b97cb7142e6a474ade912a93843fc6bd80da560c1678796dd",
+      "blob": "8cae79e6260c320ea699b83e0253ea7f6495627a",
+      "mode": "100644",
+      "size": 177160
+    },
+    "overlays/FrameworkResOverlayXiaomi/Android.bp": {
+      "sha256": "7f173a98fc6538a221e4e9c4b161d573bb963c0c857ce0bfbf050688d3dcc220",
+      "blob": "089bd1f0bfa7e702112ce2cfa390e99592dae519",
+      "mode": "100644",
+      "size": 187
+    },
+    "overlays/FrameworkResOverlayXiaomi/AndroidManifest.xml": {
+      "sha256": "08d62be6355e0487c6894cf773c796a4243e070faee6a49c5c307d274bd37892",
+      "blob": "3961b6dc86fb9a421fbb66c63f6d02795d1b33d4",
+      "mode": "100644",
+      "size": 376
+    },
+    "overlays/FrameworkResOverlayXiaomi/res/values/config.xml": {
+      "sha256": "dbf8f51e8adb5db7b41fc069f77d0df31879f25f29573260d45c5ee7ebe749a5",
+      "blob": "d691f05bfbf4288088d4c60498e2485d0ddc1ea4",
+      "mode": "100644",
+      "size": 22001
+    },
+    "overlays/FrameworkResOverlayXiaomi/res/values/config_telephony.xml": {
+      "sha256": "c1e81f3ca2d8488d8960f19253466ad92bca1af78710e7c8cb9bdc893911de6c",
+      "blob": "920e5f45141c29c61cbd1d5823e3ae9949a06dc6",
+      "mode": "100644",
+      "size": 2280
+    },
+    "overlays/SettingsOverlayXiaomi/Android.bp": {
+      "sha256": "9a6015b400321aaf102c7cfd55815b8ca0cf4d95f05dee384c23c65f3f660a2d",
+      "blob": "70b897bec5943d45d38cd29c4c25e177e08050c8",
+      "mode": "100644",
+      "size": 202
+    },
+    "overlays/SettingsOverlayXiaomi/AndroidManifest.xml": {
+      "sha256": "f047dc0ce011c3fbae6bfbdd2441ef840d4bab28b19e606c6c7fe961117d1376",
+      "blob": "bf2f7d44e1728a9c6de0dd4a16fc091f681ae96f",
+      "mode": "100644",
+      "size": 504
+    },
+    "overlays/SettingsOverlayXiaomi/res/values/config.xml": {
+      "sha256": "ef84dde23093378344581a09e81b1b2c52a237c6f43ee61abe9c5a4857d3704c",
+      "blob": "ae8f6d827696741091d8ddd06212d0168afc4092",
+      "mode": "100644",
+      "size": 3434
+    },
+    "overlays/SystemUIOverlayXiaomi/Android.bp": {
+      "sha256": "7600d8d3de9721aaf89a0e2a0f95de16ed25284c975620a5a205434f9859b48d",
+      "blob": "4b23559a8408eb6b5776e8512ad4da5a5fb7710c",
+      "mode": "100644",
+      "size": 202
+    },
+    "overlays/SystemUIOverlayXiaomi/AndroidManifest.xml": {
+      "sha256": "f3672dbc06466bd35101ee308255a4830e7a33be1fe8180bacca2b59a52f0ac0",
+      "blob": "af9888757e9141d32b5fb9449077487cab0cc949",
+      "mode": "100644",
+      "size": 504
+    },
+    "overlays/SystemUIOverlayXiaomi/res/values/config.xml": {
+      "sha256": "26d56911bfd91fd5b65b37335e917a43950fe2967d1d52d30f40584ecdb0a95a",
+      "blob": "3545318ba31ea40beb904b7487c511d5a9d9bb25",
+      "mode": "100644",
+      "size": 931
+    },
+    "overlays/TelephonyResXiaomi/Android.bp": {
+      "sha256": "5ab847a5bcbbe2dcaa4224f362803cbad0da39a056a84aaee3f26a70d565b459",
+      "blob": "46867e16badef8f6699e3b766d4b557d7a450de2",
+      "mode": "100644",
+      "size": 168
+    },
+    "overlays/TelephonyResXiaomi/AndroidManifest.xml": {
+      "sha256": "5f0746968c05982255cc9e85f30c94c74769268d5f5074390a3d98b4aa38f59d",
+      "blob": "31f028f8879bdc153b8e99ec8360934ce598f11d",
+      "mode": "100644",
+      "size": 393
+    },
+    "overlays/TelephonyResXiaomi/res/values/config.xml": {
+      "sha256": "7a6e3df58669afd7d5ba7426f4a8aa3962626c99754be495cdc8daa32867fbc4",
+      "blob": "51d94a3025df3c1ca47dcdaf0d9fa644d20e03c3",
+      "mode": "100644",
+      "size": 1560
+    },
+    "overlays/WifiOverlayXiaomi/Android.bp": {
+      "sha256": "e736f162d2c63868750ed6f1a33222ba9eb7ba7da16989d53c884a2f0bec902d",
+      "blob": "c1fd5947671d62ff2819e618ba9ebf86bb0e4971",
+      "mode": "100644",
+      "size": 179
+    },
+    "overlays/WifiOverlayXiaomi/AndroidManifest.xml": {
+      "sha256": "7d6572feb56a70b1973bcbb604cedb893df7c1244aacca3c3d3c17f9b000e729",
+      "blob": "4f4028eac0b0fd2cfb02d49ed89f62bf768bea17",
+      "mode": "100644",
+      "size": 461
+    },
+    "overlays/WifiOverlayXiaomi/res/values/config.xml": {
+      "sha256": "80a1e0f78d9a88ca1d4fd68fdb17c5d9b46b44d1b34a681d9c34387201c65d10",
+      "blob": "d39f4e7b2b8fd10e562bd184c56f20d4d50a90c3",
+      "mode": "100644",
+      "size": 9979
+    },
+    "parts/Android.bp": {
+      "sha256": "0461658f172efbe56831a2b42c0427ddafdb4a1959d4733c8c7a6b4755fa3aab",
+      "blob": "03542dc9aed5e7b960d5a1d6e4c9254a08a438cf",
+      "mode": "100644",
+      "size": 540
+    },
+    "parts/AndroidManifest.xml": {
+      "sha256": "606e817a891ffc3a8ca0a8226e4591336a479664eb97068b9e5cd3a897f537f1",
+      "blob": "db97b9a0917683f75231e80d05d18ed5e4a73919",
+      "mode": "100644",
+      "size": 2906
+    },
+    "parts/res/values/arrays.xml": {
+      "sha256": "43755a5915fdaef494350cad16cac2fffff1d7846c5af25a7b90371f46311cf4",
+      "blob": "b63aee0eeddf5181c738f387802b3a1bbcc5a064",
+      "mode": "100644",
+      "size": 673
+    },
+    "parts/res/values/strings.xml": {
+      "sha256": "b62e5f7ce088c9158f232dc207651dcb38f453ff2471fe20c2e3a784e023dca9",
+      "blob": "5077f73bb4508fcc5f274e43af04283b4770a578",
+      "mode": "100644",
+      "size": 5423
+    },
+    "parts/res/xml/settings_misound.xml": {
+      "sha256": "09c855d8ac662d037cf26874c42433f03c7d623549aaec5a2350e6fcb8f6f98e",
+      "blob": "be3f7188afbc97a4aaa5902699410ab18e6335cd",
+      "mode": "100644",
+      "size": 3585
+    },
+    "parts/res/xml/settings_touch.xml": {
+      "sha256": "794987de2ab465a272df392c117f257da67891b6577b6e9404701871b2510f67",
+      "blob": "4ee797e410b7c2d946620c30275e18bc69107640",
+      "mode": "100644",
+      "size": 642
+    },
+    "parts/src/com/xiaomi/settings/BootCompletedReceiver.kt": {
+      "sha256": "f2505b2e073fb46bb681c3347b1025eb08226211c7f8e12c2e092edd445d7bff",
+      "blob": "36e528c81fc3c2cf96d09f5af3adcf8ae99b56a2",
+      "mode": "100644",
+      "size": 1036
+    },
+    "parts/src/com/xiaomi/settings/audio/BassEditDialog.kt": {
+      "sha256": "7c3fe7833be10c54fcca3fa70b7e6925626650e52f00cf9a01b8f2ac60773ea0",
+      "blob": "1c897c87db1ec3ca8f814d71100ffdf089f6dba9",
+      "mode": "100644",
+      "size": 5747
+    },
+    "parts/src/com/xiaomi/settings/audio/BassSettings.kt": {
+      "sha256": "5e4426326065478fd5c39e45f9e35d4698c0ef437157f5f20cc1ede5baa9fbbf",
+      "blob": "5cb514091ce60e2810c29f9af08ecae30d6698a1",
+      "mode": "100644",
+      "size": 4008
+    },
+    "parts/src/com/xiaomi/settings/audio/EqBandEditDialog.kt": {
+      "sha256": "906c712e9788b4a7d525ba0d135325252a32bce5de5185ded0db7a363b5c28ff",
+      "blob": "b64089502cb6ab7d3f3729bffefbb14dadb36d87",
+      "mode": "100644",
+      "size": 6004
+    },
+    "parts/src/com/xiaomi/settings/audio/EqBands.kt": {
+      "sha256": "a432ee22a296e66dd2fd75204ff7015b6d00f26e252128dd1143d403ce7b0ac3",
+      "blob": "facd01498764371cb703a68c74b486eaf6972f45",
+      "mode": "100644",
+      "size": 1119
+    },
+    "parts/src/com/xiaomi/settings/audio/EqSettings.kt": {
+      "sha256": "d6fa02599edc1cbf73d6fade63b90b7c0634f49f54da5ba6b6176c4ef660557e",
+      "blob": "801569dc19d56c7856d3680dc24eed5da4d079be",
+      "mode": "100644",
+      "size": 10464
+    },
+    "parts/src/com/xiaomi/settings/audio/MiSoundSettingsActivity.kt": {
+      "sha256": "68645086d566f6292c3cf55607f29cfed825a04590066c5cbd83e0107ca65d42",
+      "blob": "cc1a4319e34c77400bbff6c8068d39454c0af39b",
+      "mode": "100644",
+      "size": 776
+    },
+    "parts/src/com/xiaomi/settings/audio/MiSoundSettingsFragment.kt": {
+      "sha256": "910184c39c0e566231a47983e5d44f2337c5b1c56c14094fae6fee9ddeff8c56",
+      "blob": "02ac625777946c95fffe31699a4baf3f618e8182",
+      "mode": "100644",
+      "size": 15610
+    },
+    "parts/src/com/xiaomi/settings/touch/TouchFeatureWrapper.kt": {
+      "sha256": "e1e00e11c8f483bc3c55c57a87fcea17502b21853e0e9cbcf427e02b5ed6d596",
+      "blob": "f3285e49677bceb4fe65d4496197355a67545337",
+      "mode": "100644",
+      "size": 1850
+    },
+    "parts/src/com/xiaomi/settings/touch/TouchReportRateService.kt": {
+      "sha256": "878980c2a0012389113f5d149d1c14ec5e8dc25933ac55363678713e27d7739a",
+      "blob": "326015c5e6f1b1dda5581165b9f185720504859a",
+      "mode": "100644",
+      "size": 3662
+    },
+    "parts/src/com/xiaomi/settings/touch/TouchSettingsActivity.kt": {
+      "sha256": "aa781ec95b10773baf0ca26bba4422c73e8ea52fd8c29ad8f8ebeab72676f913",
+      "blob": "f745477cc3ff34f084c6e0eb25815e4857ebe425",
+      "mode": "100644",
+      "size": 702
+    },
+    "parts/src/com/xiaomi/settings/touch/TouchSettingsFragment.kt": {
+      "sha256": "b680237a7b875daf01854ce2729a9c03c127dae7493c346dfc1b56452f6a4b38",
+      "blob": "0d6720d6394ad5ecb9c2b61a6fc567fc19170704",
+      "mode": "100644",
+      "size": 1969
+    },
+    "power/Android.bp": {
+      "sha256": "9d71c2a1984c5fca02a76af45d2b586b5046b3851676a65d0ceebe04a6a6d528",
+      "blob": "53d240bed5abea502c81ba8d64795d773366a60e",
+      "mode": "100644",
+      "size": 219
+    },
+    "power/power-mode.cpp": {
+      "sha256": "6d02ca09eccfbbc306124e65318a65284358181da5e3bf02f89153fd80a8a235",
+      "blob": "84526e11bc6d766bfec390a5aff1ec78ae33fa02",
+      "mode": "100644",
+      "size": 2450
+    },
+    "prebuilt/app/ViPER4Android/ViPER4Android.apk": {
+      "sha256": "308b2d5bcc6af3e2f9430b294db40f7743381e8ce249ae68bc50b45d570f5c57",
+      "blob": "8630786a8ea9cf828403950a1fa89811be71a933",
+      "mode": "100644",
+      "size": 3588148
+    },
+    "prebuilt/lib64/soundfx/libearpiecebass_aidl.so": {
+      "sha256": "c4cbb9639faaac879d512f8c46106c89331e1f6ac042ae2cf0883bbf0aa99ae0",
+      "blob": "bfa86fa605e712f58e91929dfc230e0e123f8fb5",
+      "mode": "100644",
+      "size": 1115936
+    },
+    "prebuilt/lib64/soundfx/libv4a_aidl.so": {
+      "sha256": "3dd495b9f7d6be48ddb2cc758c2c7be544b7830ec18022e78842508fd1a2229a",
+      "blob": "5befb56f13d0315c8398d6f0908def76e56d7e94",
+      "mode": "100755",
+      "size": 1495768
+    },
+    "proprietary-files.txt": {
+      "sha256": "f128cdf62095940a1957da1ac7be3e3307a62640d3eb5ea10b78dd0c6b90fce2",
+      "blob": "f024eee17e9b66948d9988d1906b06874fa4abe5",
+      "mode": "100644",
+      "size": 76392
+    },
+    "qcril-database/Android.bp": {
+      "sha256": "f54f375c2d65d24a4d8b6f890132fd92204be47f2360cb1ecd1ffaeadb6c259c",
+      "blob": "3abfe4ef26201b455138900f296a6aaa301aab04",
+      "mode": "100644",
+      "size": 827
+    },
+    "qcril-database/config/0016.1_config.sql": {
+      "sha256": "2e310794acb96584ab6adb9126932c2c86e4c6796970de4c2cbbef843e2b3598",
+      "blob": "64c20edfb5a8e6a645c8c2c28598214259dc91a5",
+      "mode": "100644",
+      "size": 401
+    },
+    "qcril-database/config/Android.bp": {
+      "sha256": "5abcf6766716d932671598a5a3531161817e5c0f39dfd5ece95323b175afe090",
+      "blob": "0cdd3d0d14ed932803e0328218f21c86d74abc86",
+      "mode": "100644",
+      "size": 251
+    },
+    "rootdir/Android.bp": {
+      "sha256": "e0ee11c2740290e81a52e80c10d2f246202e5d5a7b36cf38712543e7cf00e6ad",
+      "blob": "6bb7941b92e4d6ae1dfd8c5620c37ef7c02882fc",
+      "mode": "100644",
+      "size": 1114
+    },
+    "rootdir/bin/init.v4a.sh": {
+      "sha256": "3de0025a89e6a5787120908753672543558cdd4f42cfa22fe2d3fa92fc1e04d6",
+      "blob": "89fb48a424aa31d4dd36aaa52fffac96cfcae02a",
+      "mode": "100755",
+      "size": 647
+    },
+    "rootdir/etc/charger_fstab.qcom": {
+      "sha256": "0e0b9a48187cecf1ac1210fdd8433273a5f4df54131565f26512121035f41524",
+      "blob": "c022c515134716f3abb266e6494b73ee0d469e9c",
+      "mode": "100644",
+      "size": 2673
+    },
+    "rootdir/etc/fstab.qcom": {
+      "sha256": "6a6f28e52f571132bbd66a60ff89e12a88557f662bad0ddba66c6f6635b55a09",
+      "blob": "2e7d53ebee296aae2e0938acfe6f5984061935a6",
+      "mode": "100644",
+      "size": 8928
+    },
+    "rootdir/etc/init.qcom.rc": {
+      "sha256": "4c48b7d39d6ced8213b7617720f245010d518f986e5bc5ecd8c7a78ed261ab4a",
+      "blob": "f75702dcbaec07bb1df63ced0643e67d723c104e",
+      "mode": "100644",
+      "size": 32567
+    },
+    "rootdir/etc/init.recovery.qcom.rc": {
+      "sha256": "66328223d98855f2b8c8a5e5d361064442e5b4fe59f9490d71de9132a715d3b9",
+      "blob": "3081006fd8f0de97e611618457e2a0f7486f55a3",
+      "mode": "100644",
+      "size": 2174
+    },
+    "rootdir/etc/init.target.rc": {
+      "sha256": "7d11b46c07de1aee7c2d2b88236f4eadd36d9f6b5914bc969c0f7e25fe75c15d",
+      "blob": "964f606cb10d6ab57c07d0ee040ebd537a2175a1",
+      "mode": "100644",
+      "size": 28273
+    },
+    "rootdir/etc/init.xiaomi.rc": {
+      "sha256": "f5fc24330c8c1bb204b945858132d5daaa919501726b5fc882e3335adfd6aa3e",
+      "blob": "f86d4f2079f590e35e3e1eeea7d2ec563a8a1b5d",
+      "mode": "100644",
+      "size": 2025
+    },
+    "rootdir/etc/ueventd.qcom.rc": {
+      "sha256": "3d1cdaa8ab7397b959fa8cf73facfd3042ceeb7498459014da44d2f5d846f47f",
+      "blob": "deaac048d81359c0cef45b8dcc10b8d6977abb74",
+      "mode": "100644",
+      "size": 36781
+    },
+    "sepolicy/private/compat/202404/202404.ignore.cil": {
+      "sha256": "bbfa2ebc02c48c6be99f3852ccaf832a5fc9ad06319265995a549b6e1784a797",
+      "blob": "0d1c6362c593d95bbe6059df846e204af6d66ac0",
+      "mode": "100644",
+      "size": 434
+    },
+    "sepolicy/private/compat/202504/202504.ignore.cil": {
+      "sha256": "bbfa2ebc02c48c6be99f3852ccaf832a5fc9ad06319265995a549b6e1784a797",
+      "blob": "0d1c6362c593d95bbe6059df846e204af6d66ac0",
+      "mode": "100644",
+      "size": 434
+    },
+    "sepolicy/private/compat/30.0/30.0.ignore.cil": {
+      "sha256": "bbfa2ebc02c48c6be99f3852ccaf832a5fc9ad06319265995a549b6e1784a797",
+      "blob": "0d1c6362c593d95bbe6059df846e204af6d66ac0",
+      "mode": "100644",
+      "size": 434
+    },
+    "sepolicy/private/compat/31.0/31.0.ignore.cil": {
+      "sha256": "bbfa2ebc02c48c6be99f3852ccaf832a5fc9ad06319265995a549b6e1784a797",
+      "blob": "0d1c6362c593d95bbe6059df846e204af6d66ac0",
+      "mode": "100644",
+      "size": 434
+    },
+    "sepolicy/private/compat/32.0/32.0.ignore.cil": {
+      "sha256": "bbfa2ebc02c48c6be99f3852ccaf832a5fc9ad06319265995a549b6e1784a797",
+      "blob": "0d1c6362c593d95bbe6059df846e204af6d66ac0",
+      "mode": "100644",
+      "size": 434
+    },
+    "sepolicy/private/compat/33.0/33.0.ignore.cil": {
+      "sha256": "bbfa2ebc02c48c6be99f3852ccaf832a5fc9ad06319265995a549b6e1784a797",
+      "blob": "0d1c6362c593d95bbe6059df846e204af6d66ac0",
+      "mode": "100644",
+      "size": 434
+    },
+    "sepolicy/private/compat/34.0/34.0.ignore.cil": {
+      "sha256": "bbfa2ebc02c48c6be99f3852ccaf832a5fc9ad06319265995a549b6e1784a797",
+      "blob": "0d1c6362c593d95bbe6059df846e204af6d66ac0",
+      "mode": "100644",
+      "size": 434
+    },
+    "sepolicy/private/esimswitcher_app.te": {
+      "sha256": "63a9c44d6d0c791c927a26d901748d37b1d2116ee0df880503a5879e7a79d374",
+      "blob": "b858dd0fe4a080f241690e1d897d60d8f5c7056c",
+      "mode": "100644",
+      "size": 1115
+    },
+    "sepolicy/private/parts_app.te": {
+      "sha256": "c6ad51d0a2ef7bf4688c933e12eff74447c26071f69f59d0feb3feaa5eec338a",
+      "blob": "f64ac52f556279e8621f1be1f68583f43eaa02a7",
+      "mode": "100644",
+      "size": 675
+    },
+    "sepolicy/private/seapp_contexts": {
+      "sha256": "eea25eee0d42b0b06db5385766c94e3cd4434c8c6518765ddc1128d5400d6885",
+      "blob": "94bbbf4c01c173d04904d540755185eb070b550d",
+      "mode": "100644",
+      "size": 268
+    },
+    "sepolicy/public/hal_touchfeature_xiaomi.te": {
+      "sha256": "bab468e1cd05545332e0960b5d71868b2923c050614e882fdbdb0f7efa7db335",
+      "blob": "c14b35733f1ff14da4e029572ce647618f3f69a0",
+      "mode": "100644",
+      "size": 225
+    },
+    "sepolicy/vendor/alsd.te": {
+      "sha256": "65f7ac8f81ed8aabca78755ca242b03c9cc6719b77f5112ef3034e0d3cc48abd",
+      "blob": "c0c18c086c3bbf61cd4a1f3ffc0196180e8599e6",
+      "mode": "100644",
+      "size": 441
+    },
+    "sepolicy/vendor/app.te": {
+      "sha256": "29e1b11347e4650720d3da6b99dfe1e223bf8f23a25f766af7ee2ca4cb9542e8",
+      "blob": "cacbb4215c2c0399541d19173c7457e7928efb1c",
+      "mode": "100644",
+      "size": 175
+    },
+    "sepolicy/vendor/attributes": {
+      "sha256": "726650a0e5736cc641fd18ca0e07c79fabdbb86f095c4d25548290143fcab366",
+      "blob": "e95b6ddda8c1417217661ba6e215b1a8da1f4f7f",
+      "mode": "100644",
+      "size": 1146
+    },
+    "sepolicy/vendor/batterysecret.te": {
+      "sha256": "5985ea5547bd8e8dac7ce0c9d75102c4961ff2df0b7391f1b5086bf03114ae97",
+      "blob": "c2ef536de580bb31069db73534f0a9b2987a04f1",
+      "mode": "100644",
+      "size": 2024
+    },
+    "sepolicy/vendor/device.te": {
+      "sha256": "7dc2338d6e270646b27f091553e26cab95d12ff863b010c4f66514a881ee570a",
+      "blob": "c0e17040ab7846fe7560e1866b15d1732c4bb08e",
+      "mode": "100644",
+      "size": 265
+    },
+    "sepolicy/vendor/displayfeature.te": {
+      "sha256": "822febb2810e0aa416a0527993422adc1a8648e7ca1ed44471ba110a910363f8",
+      "blob": "449f2e9cfbe7fe5869a54fc2b4c798dc3a4fbee4",
+      "mode": "100644",
+      "size": 1312
+    },
+    "sepolicy/vendor/dvs_aidl.te": {
+      "sha256": "4f1c83f0dc1b494c67a4acccb286564102bc230dd692dfe2eba86c4c7d849380",
+      "blob": "6170984fa6ca3858009e9e245c6987794f8ee1ca",
+      "mode": "100644",
+      "size": 1008
+    },
+    "sepolicy/vendor/file.te": {
+      "sha256": "00912f8da27875f2018bb1cb5f5f692de35ab44018f4824da2740ff54a35a02a",
+      "blob": "133fdcb7c0c33ddb4a39d6de179fdaf01465e805",
+      "mode": "100644",
+      "size": 2234
+    },
+    "sepolicy/vendor/file_contexts": {
+      "sha256": "9fb2e6cb96764e6f481b430e0ea72d3ec51ba57693bc92045a8192b56805e268",
+      "blob": "660560da36b827f3c5fdc301dec6179e4438628e",
+      "mode": "100644",
+      "size": 11410
+    },
+    "sepolicy/vendor/genfs_contexts": {
+      "sha256": "e911d912d4e0fddc2c84fc803dcf29a0dc7cd45720da075a01341c93fa3103d6",
+      "blob": "c42f7b8ab6cd559c9e8f2c43909bfc96b007281f",
+      "mode": "100644",
+      "size": 9932
+    },
+    "sepolicy/vendor/gpuservice.te": {
+      "sha256": "a207b7869bb86f212a6c78bc77ca68f7def13634570df763313c1757639b1222",
+      "blob": "1d44675c577e566ff403ce702d2c79649f483ae6",
+      "mode": "100644",
+      "size": 37
+    },
+    "sepolicy/vendor/hal_aidl_dms.te": {
+      "sha256": "a391ca3253537db19464d71f16a4cd660f0efe0d1052abd6c6dcfcfe49df1dc7",
+      "blob": "c6f18d46f8a124e8cba1381ee06b33a70ed5b542",
+      "mode": "100644",
+      "size": 896
+    },
+    "sepolicy/vendor/hal_audio.te": {
+      "sha256": "88f83897958d029e43c9703420d6c49dbd4e4e281aed5b6f90640f6ed677e71f",
+      "blob": "a8eb3ce4ab8178d4b33e4f8fac31c93c94647a29",
+      "mode": "100644",
+      "size": 1114
+    },
+    "sepolicy/vendor/hal_bluetooth_default.te": {
+      "sha256": "74798c8bdec6e704ef71f59385b3c8b3e870b8759adc4583f539d2fc3051ff10",
+      "blob": "d11e62133d6c79d2fa05d329f8c48dd7d6366833",
+      "mode": "100644",
+      "size": 143
+    },
+    "sepolicy/vendor/hal_camera_default.te": {
+      "sha256": "2bbcbe75d5d833140bf2c6c5ee3fd3cc92557ee47af64f2ac24d9c3fecb54eea",
+      "blob": "fa571321ba40e37c838ddb694610c2624f4ebc21",
+      "mode": "100644",
+      "size": 4223
+    },
+    "sepolicy/vendor/hal_citsensorservice_xiaomi.te": {
+      "sha256": "38e3cbbc767407893d9e588970770a2e530634aeb36a4b24e0bc299440b430ec",
+      "blob": "91f04e6cfff00ce102a86bf82a22cd5bc1921257",
+      "mode": "100644",
+      "size": 4703
+    },
+    "sepolicy/vendor/hal_displayfeature_xiaomi.te": {
+      "sha256": "54b54b583e8f35570f3532c3edf91a0294106fd73f164c08c6ba0de520467312",
+      "blob": "09ccfc437aa7ab7b1ac75cae69a2ef47cdb45922",
+      "mode": "100644",
+      "size": 5383
+    },
+    "sepolicy/vendor/hal_dumpstate_impl.te": {
+      "sha256": "a01a398455d2f58e6945201a7330e927e8e3cafc8868cc91e64f2c2a0892c672",
+      "blob": "e5fa0b8b6e209986ba0363943e35763215edfa40",
+      "mode": "100644",
+      "size": 431
+    },
+    "sepolicy/vendor/hal_fingerprint.te": {
+      "sha256": "62978f541f427b7f37074bd080da47bab96dcf0d97ea21778b6f9d12f9acc123",
+      "blob": "3a43049659f31073598e946f316ef26c0071aea8",
+      "mode": "100644",
+      "size": 2734
+    },
+    "sepolicy/vendor/hal_graphics_composer_default.te": {
+      "sha256": "dd8f6dfdcae27890d3c16e828adefe09ba6881044bf7f1885135ab377f85f07a",
+      "blob": "9f7d4c8cc468f28578cb34b304ec11e710305adc",
+      "mode": "100644",
+      "size": 1518
+    },
+    "sepolicy/vendor/hal_health_default.te": {
+      "sha256": "576ee1d8bcfd035e397e863b8d61b2646cf0a5e70801e8d08af8155746b4a639",
+      "blob": "03546341d8878403fb78b864840813fcae55abcd",
+      "mode": "100644",
+      "size": 200
+    },
+    "sepolicy/vendor/hal_hypsys_vendor.te": {
+      "sha256": "c7abeddb734f5e966a098f6a5c086bdbfd0ac2b8bc5010b8cab07192428a0205",
+      "blob": "c8937090500e7af51b9fc46c4dcf7cb144dcf734",
+      "mode": "100644",
+      "size": 324
+    },
+    "sepolicy/vendor/hal_ir_default.te": {
+      "sha256": "12e9ca0c5fd6d8bcaced6c006b01a1e3eab355b88bc07f68ae1d5fbc9be71df1",
+      "blob": "bd4616952fdee7dc17772c54f727838d343869cd",
+      "mode": "100644",
+      "size": 70
+    },
+    "sepolicy/vendor/hal_lineage_health_default.te": {
+      "sha256": "ef77f0af8db662e7e4cb27ee4beb55cd42d567e48bfce35e2f12db6104be945f",
+      "blob": "5859dfb8f6a9cbdbef18dfc2253f557425826b22",
+      "mode": "100644",
+      "size": 216
+    },
+    "sepolicy/vendor/hal_lineage_powershare_default.te": {
+      "sha256": "548438b67d82922a2b7bf7d5846f70cef796c9a6235aeaa53f97e8c5be6f30a6",
+      "blob": "b179d275024499619ff054d4bd2101105522d557",
+      "mode": "100644",
+      "size": 211
+    },
+    "sepolicy/vendor/hal_mfidoca_default.te": {
+      "sha256": "fb08d86ed7cb081192d887b02531a9b60e1207fa29bf156cf4cbf6bccf0ea33a",
+      "blob": "8f8a9f1c1ee57c027358f2571288e420fd90a1e8",
+      "mode": "100644",
+      "size": 537
+    },
+    "sepolicy/vendor/hal_micharge.te": {
+      "sha256": "6853c0e108298ac67a2b0ce609309f85e8db77e859e0e93fc44feda158bd68a7",
+      "blob": "e304e623b51e9cfe8be25c80e44ca27065c4da55",
+      "mode": "100644",
+      "size": 328
+    },
+    "sepolicy/vendor/hal_misensor_camera.te": {
+      "sha256": "209998ac643e90dc2d4f8be6320e05b817427a4464e9194da22651124704feef",
+      "blob": "2874024c11ca391ba457c8537479e019fb21a7db",
+      "mode": "100644",
+      "size": 2066
+    },
+    "sepolicy/vendor/hal_mlipay.te": {
+      "sha256": "0d67abae0b9cc710117b897ba582f3e21475a1cc83f5fc9164fe001168f82d11",
+      "blob": "85750f7c34fd3c51d884d1b0bd40d7270a15195c",
+      "mode": "100644",
+      "size": 1412
+    },
+    "sepolicy/vendor/hal_power.te": {
+      "sha256": "c2def4751083bee618d3807383d517ac5ef54bc6856dba0897e710b18cf5fc64",
+      "blob": "a149904d760f5bb2cb84f6aefe76db4e790f4cb1",
+      "mode": "100644",
+      "size": 138
+    },
+    "sepolicy/vendor/hal_power_stats_default.te": {
+      "sha256": "62842ad736dbbae76faea3276b47cffd91dff8ae80d1e5feb04afa1143470dd6",
+      "blob": "e0c7246fc989a4f6296cc7c0cc67ca6bc36a1ef6",
+      "mode": "100644",
+      "size": 312
+    },
+    "sepolicy/vendor/hal_quickcamera.te": {
+      "sha256": "2321a2c23f983d3852bc935b177984f79f795d51b130c1dccba162bbcf5760c0",
+      "blob": "63823d5c20390305e99e4b87d861f035c891dc38",
+      "mode": "100644",
+      "size": 917
+    },
+    "sepolicy/vendor/hal_sensors_default.te": {
+      "sha256": "fd6e401abd6a10e9df7da00f19e22a3b2cd2d33422207852dc533eebf783d7f9",
+      "blob": "9fecb5b8df54d8652a5a36496b5783d17e9706c1",
+      "mode": "100644",
+      "size": 276
+    },
+    "sepolicy/vendor/hal_slaaidlservice.te": {
+      "sha256": "cba40a8e856ff01dec7909fb92563f6de4b92c11db2837cb2e29ede4cc876e84",
+      "blob": "95759c3515b77542972ba1d63cdf510648a7637c",
+      "mode": "100644",
+      "size": 1580
+    },
+    "sepolicy/vendor/hal_tidaservice_default.te": {
+      "sha256": "b4af7d82ae21e3713de594c89994710eb0e8a6ee536083b554a77b1d7b306cb9",
+      "blob": "8f25d24ce248a4ad5cbf376a235d8fde838a376d",
+      "mode": "100644",
+      "size": 348
+    },
+    "sepolicy/vendor/hal_touchfeature_xiaomi.te": {
+      "sha256": "58ba7767f03a28d34fdad0e61215e86deeb0139e8decec23bbcd5a1277fbaec1",
+      "blob": "e6ade3d9d798e75bc7dde29c814c605d1b2444f8",
+      "mode": "100644",
+      "size": 3774
+    },
+    "sepolicy/vendor/init.te": {
+      "sha256": "f767d73ddd5796ee25ff4aa4b0b12a78be342ba1d15f07d57987053e772b43db",
+      "blob": "a65719ba4a2fca098ba96034e2fe0ec6800343f1",
+      "mode": "100644",
+      "size": 912
+    },
+    "sepolicy/vendor/kernel.te": {
+      "sha256": "a86b796652d6a1575fa3743325c43076023306424c1eee08ecd4069f091202ac",
+      "blob": "71dd9771a60affaa1e6a619fa20b8a181808eddf",
+      "mode": "100644",
+      "size": 37
+    },
+    "sepolicy/vendor/mi_thermald.te": {
+      "sha256": "20c1b3dfb70f1e9558c09c9df4778e9fc1a5fdeeab5983b3e18e7f58edb04268",
+      "blob": "4c397e826ebc71291be6ecd07ac0aa432b8b65fe",
+      "mode": "100644",
+      "size": 2233
+    },
+    "sepolicy/vendor/property.te": {
+      "sha256": "5d659d7f6de9ad98cfa8125b1e8ecffd4449190f8f205458299b8c0459113cb6",
+      "blob": "fe801eafd59dd210d3e3c8388fb33c29b45dd6b0",
+      "mode": "100644",
+      "size": 1022
+    },
+    "sepolicy/vendor/property_contexts": {
+      "sha256": "0efa81a3b030334ab65487a40a74540db56feb687d0853af16d98c71ecaef12a",
+      "blob": "addb7cc0c7e9bc19f5129cb4567a4ab4a2ea726f",
+      "mode": "100644",
+      "size": 16986
+    },
+    "sepolicy/vendor/radio.te": {
+      "sha256": "d920f76fd540703f9f830f69ec068682158640f278fc8155450c59cd71990cd5",
+      "blob": "f4d6dc25ea5908a81b08ea74f8eeccbfe6c67763",
+      "mode": "100644",
+      "size": 50
+    },
+    "sepolicy/vendor/rild.te": {
+      "sha256": "6de7372d8a256498b1d99740a727dea960bfba667e46b34008d8b30c6da868a2",
+      "blob": "ab54381ac8a27908ceaa628349f5f4a806ac508a",
+      "mode": "100644",
+      "size": 151
+    },
+    "sepolicy/vendor/service_contexts": {
+      "sha256": "12bdce63e60eef440429536854f55bd32c8bf4db81771a5d486b220ddca470b6",
+      "blob": "6c667898c97d2890463ecc83bf1d3c96f811d09b",
+      "mode": "100644",
+      "size": 3294
+    },
+    "sepolicy/vendor/servicemanager.te": {
+      "sha256": "b8c1e04c22cca503b6a7df4b33783e8827ce791a95538342dce7c59aae1f3d93",
+      "blob": "14d70a19eacff044cfbc03b4130f80db9bebaa80",
+      "mode": "100644",
+      "size": 118
+    },
+    "sepolicy/vendor/slad.te": {
+      "sha256": "3ed2bf4387d524612b9c28af919982cbdf87353642b11fd5e93c4cbde33aa944",
+      "blob": "6ff0e836c05f40d4347741a0a4434d32892c2317",
+      "mode": "100644",
+      "size": 1684
+    },
+    "sepolicy/vendor/sysfs_xm_power.te": {
+      "sha256": "b9488229d12aeaec4405e9fd6d14cfcfc599640fa541d0019c94ea9b5c1042f8",
+      "blob": "3134c481f9acec6c7e3d27d2ebb78c412aa63313",
+      "mode": "100644",
+      "size": 55
+    },
+    "sepolicy/vendor/system_server.te": {
+      "sha256": "782fdabc58e2905c58f390fddc4fe0c62c2a41fd623c54f0e3f6150830855861",
+      "blob": "348833875dd92f1290f0a7708520858a5bfd59ba",
+      "mode": "100644",
+      "size": 403
+    },
+    "sepolicy/vendor/tee.te": {
+      "sha256": "7657f7395bb35d5d596bfbed3b935291bf4dfb8f803bb75844f7d8b032d8972c",
+      "blob": "d982e46f8f4daec2aafa2bd99c943e7258a9647e",
+      "mode": "100644",
+      "size": 120
+    },
+    "sepolicy/vendor/touch_init_shell.te": {
+      "sha256": "33274a457945a8fed17d8fa44a6a13f8eaa64d2fb146e8541af04d281a7581f9",
+      "blob": "0f2b0d1443cd5f767dc8a685dd1ed2ff4938d9cd",
+      "mode": "100644",
+      "size": 1004
+    },
+    "sepolicy/vendor/touchreport.te": {
+      "sha256": "f3228ffae279309a78c91fbc2fc1d2b33a8cf557c80b87243a70397317eb626a",
+      "blob": "7e7579673a89ffe8ada9e3f6ffdac341f8e57ebb",
+      "mode": "100644",
+      "size": 1315
+    },
+    "sepolicy/vendor/tpevent.te": {
+      "sha256": "20d3e399dca3fa32a8f6e0d412e1d486823a4ca9e1a7da93e5c5427da6487b3b",
+      "blob": "a2131c3b0a3662ffea59db901fb52e543ece8b81",
+      "mode": "100644",
+      "size": 580
+    },
+    "sepolicy/vendor/ueventd.te": {
+      "sha256": "7196ad530242dff50616169125574c06244d7ec63160dd4a8fc3ada607904b9e",
+      "blob": "3951ab13e1ce7b4fe77f4ac6a5c7b13b0b212210",
+      "mode": "100644",
+      "size": 161
+    },
+    "sepolicy/vendor/vendor_hal_perf_default.te": {
+      "sha256": "f050a551fb4825abb6b92d09fb1a4a9d705497ebb8a2ccb8eacbe52b7fff52d1",
+      "blob": "792e16e7c302b38f2ca5dcf998c296f7e56a40f1",
+      "mode": "100644",
+      "size": 1056
+    },
+    "sepolicy/vendor/vendor_hal_usb_qti.te": {
+      "sha256": "b8a26778242d7d9ffeb9e1ad316aa0c4f734490c3c817df0499cd31cd4be5ef3",
+      "blob": "679c894e7dc33d7e6de7d28d12385a5895ad8a00",
+      "mode": "100644",
+      "size": 259
+    },
+    "sepolicy/vendor/vendor_init.te": {
+      "sha256": "4f7761a0bff9297203eb13dc906eb7f0ffdcc47018097d1c00d7d34780a2c686",
+      "blob": "1cccff2a63c0a0080276eb94b85683a871b2adac",
+      "mode": "100644",
+      "size": 177
+    },
+    "sepolicy/vendor/vendor_qrtr_lookup.te": {
+      "sha256": "57175f6d778cb5c364922d569e2d5b670080b4b34276a125024cdbf8d063d101",
+      "blob": "a8b2cea86873428c7b9756d17c06d395e5cb7a64",
+      "mode": "100644",
+      "size": 142
+    },
+    "sepolicy/vendor/vendor_qti_init_shell.te": {
+      "sha256": "0f1f6867682e09ba471f336375536cbad91b23b0f0b07f315cdbf708006e8870",
+      "blob": "436dd601c97c3e11b5a732df54a72a448c90c09f",
+      "mode": "100644",
+      "size": 190
+    },
+    "sepolicy/vendor/vendor_sensors.te": {
+      "sha256": "3221e95e404945cea1d19c55586b639d7a1ab7edd97f73c9e03f5f87d6941a2c",
+      "blob": "0c31adb7b603f2658a992710b938311c174cc507",
+      "mode": "100644",
+      "size": 121
+    },
+    "sepolicy/vendor/vendor_vppservice.te": {
+      "sha256": "30f1e10260dc0f73ba6252abd024287fe7279ad6e59c1a4e76c9b342061a7f7b",
+      "blob": "45abc0043583810da1beca5c51a13f68d2136f44",
+      "mode": "100644",
+      "size": 59
+    },
+    "sepolicy/vendor/vndservice_contexts": {
+      "sha256": "f758250c25636e0a6d24e57d86982642e3282ded6809198b16d7f5186f94c2c5",
+      "blob": "cd12bfaa43fcfa2b890cd07baeb92648177cfb5c",
+      "mode": "100644",
+      "size": 289
+    },
+    "sepolicy/vendor/wcnss_service.te": {
+      "sha256": "32b228474dcbc3bce9d59049c7ed241ebdc57fb975d2050f1468b89ef9126de5",
+      "blob": "df153a0b332d480644f2e090549b1dc24897cf25",
+      "mode": "100644",
+      "size": 605
+    },
+    "sepolicy/vendor/zygote.te": {
+      "sha256": "5a7c43a53050a96dda320c2e7980396e3b2074064d20b0278141b6f36e4d23b4",
+      "blob": "5315bd98b8e4e9106b079fcab079d167f8eabfc9",
+      "mode": "100644",
+      "size": 44
+    },
+    "setup-makefiles.py": {
+      "sha256": "cef07cbb5422bf6843700f0c320ea7f37cd84dd43c226354f41f50642e307c13",
+      "blob": "bed22a92034b7fd54235115ae5d8630cd27eeceb",
+      "mode": "100755",
+      "size": 43
+    },
+    "udfps/Android.bp": {
+      "sha256": "264ac6279e69e421086c6d4d9fafb13cf906c5e45ef64f01efd86f95f07734d2",
+      "blob": "b461981fb6f9f9e062763af720e40df69339a2a6",
+      "mode": "100644",
+      "size": 488
+    },
+    "udfps/UdfpsHandler.cpp": {
+      "sha256": "6233fe110898736d14f9b8438aa6e46c28cb20e0d8f320e2446a6760b7e5fe97",
+      "blob": "5d0db06ec532858d192f6fe1dd7367298191da6f",
+      "mode": "100644",
+      "size": 20558
+    }
+  }
+}
