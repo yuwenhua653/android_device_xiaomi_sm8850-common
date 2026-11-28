@@ -15,9 +15,11 @@ neverallow verification and real-device validation remain required. The
 property correction does not prove that board_sensor_temp now receives data.
 The current QTI performance HAL remains in use; libperfmgr is not enabled.
 
-VPP is deliberately unchanged at the user's request. Resolving the FastRPC
-access denial also requires a scoped correction to QCOM's public policy
-neverallow; a device-only allow would fail compilation.
+VPP is deliberately unchanged at the user's request. Adding an allow for its
+observed qdsp access would conflict with the current QCOM neverallow. This
+alone does not establish that a new policy fork is required: first match the
+service/FastRPC blobs and intended DSP node to the platform. See
+`myron-vpp-reference-20261128.md` for the SM8550/SM8750 comparison.
 
 Apply through this repository's lineage-24.0 history, preserving local device
 changes. Use the normal ROM build after merging the common tree and the kernel
