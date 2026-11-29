@@ -18,6 +18,31 @@ import zipfile
 CHECKS = {
     'identity': 'id; uname -a; getprop ro.build.fingerprint; getprop ro.boot.hardware',
     'thermal-properties': "getprop | grep -i thermal",
+    'thermal-runtime-files': r'''printf '[capture time / uptime]\n'
+date
+cat /proc/uptime
+for pid in $(pidof mi_thermald); do
+printf '\n[running executable pid=%s]\n' "$pid"
+readlink /proc/$pid/exe
+sha256sum /proc/$pid/exe
+printf '[command line]\n'
+tr '\000' ' ' < /proc/$pid/cmdline
+printf '\n'
+done
+for p in /vendor/bin/mi_thermald /system/vendor/bin/mi_thermald /vendor/etc/init/hw/init.mi_thermald.rc /vendor/etc/thermal-normal.conf /odm/etc/thermal-normal.conf /vendor/etc/thermal-decrypt /data/vendor/thermal/decrypt.txt; do
+printf '\n[%s]\n' "$p"
+if [ -e "$p" ] || [ -L "$p" ]; then
+ls -ldZ "$p"
+readlink -f "$p"
+[ ! -f "$p" ] || sha256sum "$p"
+else
+printf 'ABSENT\n'
+fi
+done
+if [ -f /vendor/etc/init/hw/init.mi_thermald.rc ]; then
+printf '\n[installed thermal init service]\n'
+cat /vendor/etc/init/hw/init.mi_thermald.rc
+fi''',
     'thermal-nodes': r'''for p in /sys/class/thermal/thermal_message/*; do
 [ -f "$p" ] || continue
 ls -lZ "$p"
