@@ -18,6 +18,22 @@ import zipfile
 CHECKS = {
     'identity': 'id; uname -a; getprop ro.build.fingerprint; getprop ro.boot.hardware',
     'thermal-properties': "getprop | grep -i thermal",
+    'thermal-config-selection': r'''for prop in persist.vendor.aes_whitebox.encrypt ro.boot.hwversion ro.bootmode; do
+printf '[%s]\n' "$prop"
+getprop "$prop"
+done
+printf '\n[thermal mode]\n'
+cat /data/vendor/thermal/thermal-global-mode
+for p in /vendor/etc/thermal-map.conf /vendor/etc/thermal-odm-map.conf /odm/etc/thermal-odm-map.conf /vendor/etc/thermal-region-map.conf /odm/etc/thermal-region-map.conf /data/vendor/thermal/config/*map*.conf; do
+printf '\n[%s]\n' "$p"
+if [ -e "$p" ] || [ -L "$p" ]; then
+ls -ldZ "$p"
+readlink -f "$p"
+[ ! -f "$p" ] || sha256sum "$p"
+else
+printf 'ABSENT\n'
+fi
+done''',
     'thermal-runtime-files': r'''printf '[capture time / uptime]\n'
 date
 cat /proc/uptime
