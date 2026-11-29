@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Read-only Myron thermal/SPMI/BTF capture. Does not change thermal policy."""
+"""Read-only Myron thermal/SPMI/BTF capture; defaults to verified su root.
+
+Run on the computer: python3 collect-runtime-gaps.py --root su
+Grant Shell (UID 2000) superuser access in KernelSU Next on the phone.
+Does not change thermal policy. Use --root none explicitly for partial evidence.
+"""
 import argparse
 import datetime
 import hashlib
@@ -82,8 +87,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--adb', default='adb')
     p.add_argument('--serial')
-    p.add_argument('--root', choices=['none', 'adb', 'su'], default='none',
-                   help='adb explicitly restarts adbd as root; su uses an existing root grant')
+    p.add_argument('--root', choices=['none', 'adb', 'su'], default='su',
+                   help='default: su (allow Shell in KernelSU Next); adb explicitly restarts adbd as root; none opts into partial evidence')
     p.add_argument('--output', type=Path, default=Path.cwd())
     p.add_argument('--bugreport', action='store_true',
                    help='also request an Android bugreport (no root; may take several minutes)')
@@ -94,13 +99,21 @@ def main():
         subprocess.run(adb + ['root'], check=True, timeout=30)
         subprocess.run(adb + ['wait-for-device'], check=True, timeout=45)
     if a.root != 'none':
-        r = subprocess.run(device_command(adb, 'id -u', a.root), capture_output=True, timeout=20)
+        print('Checking root; unlock phone and allow Shell (UID 2000) in KernelSU Next if prompted. Waiting up to 60 seconds.', flush=True)
+        try:
+            r = subprocess.run(device_command(adb, 'id -u', a.root), capture_output=True, timeout=60)
+        except subprocess.TimeoutExpired:
+            raise SystemExit('Root authorization timed out; nothing captured. Allow Shell in the root manager and retry.')
         if r.returncode or r.stdout.strip() != b'0':
-            raise SystemExit('Root unavailable; nothing captured. Retry --root none for partial evidence.')
+            detail = (r.stdout + r.stderr).decode(errors='replace').strip()
+            raise SystemExit('Root unavailable; nothing captured. Allow Shell in the root manager and retry. Details: ' + detail)
+        print('Root verified: uid=0. Starting capture.', flush=True)
+    else:
+        print('Explicit non-root mode: thermal/kernel/BTF evidence may be unavailable.', flush=True)
     a.output.mkdir(parents=True, exist_ok=True)
     stamp = datetime.datetime.now().strftime('%Y%m%d-%H%M%S-%f')
     output = a.output / ('myron-runtime-gaps-' + stamp + '.zip')
-    report = {'root_mode': a.root, 'checks': {}}
+    report = {'root_mode': a.root, 'root_preflight_verified': a.root != 'none', 'checks': {}}
     with zipfile.ZipFile(output, 'x', compression=zipfile.ZIP_DEFLATED) as z:
         checks = [(k + '.txt', v, False) for k, v in CHECKS.items()]
         checks += [('vmlinux.btf', 'cat /sys/kernel/btf/vmlinux', True)]

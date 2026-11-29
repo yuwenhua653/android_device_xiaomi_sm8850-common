@@ -20,7 +20,8 @@ BTF = struct.pack('<HBBIIIII', 0xeb9f, 1, 0, 24, 0, 0, 0, 1) + b'\0'
 
 
 class CaptureTests(unittest.TestCase):
-    def run_capture(self, args=(), denied=False, root_uid=b'0', bugreport_fail=False):
+    def run_capture(self, args=(), denied=False, root_uid=b'0', bugreport_fail=False,
+                    root_timeout=False, root_returncode=0):
         with tempfile.TemporaryDirectory() as tmp:
             calls = []
 
@@ -32,7 +33,9 @@ class CaptureTests(unittest.TestCase):
                             z.writestr('bugreport.txt', 'synthetic')
                     return subprocess.CompletedProcess(cmd, int(bugreport_fail))
                 if 'id -u' in cmd[-1]:
-                    return subprocess.CompletedProcess(cmd, 0, root_uid, b'')
+                    if root_timeout:
+                        raise subprocess.TimeoutExpired(cmd, kwargs['timeout'])
+                    return subprocess.CompletedProcess(cmd, root_returncode, root_uid, b'')
                 if 'exec-out' in cmd and not denied:
                     return subprocess.CompletedProcess(cmd, 0, BTF, b'')
                 if denied and ('shell' in cmd or 'exec-out' in cmd):
@@ -42,7 +45,12 @@ class CaptureTests(unittest.TestCase):
             with patch.object(sys, 'argv', ['capture', '--output', tmp, *args]), \
                  patch.object(capture.subprocess, 'run', run), \
                  contextlib.redirect_stdout(io.StringIO()):
-                capture.main()
+                try:
+                    capture.main()
+                except SystemExit:
+                    self.assertFalse(list(Path(tmp).glob('*.zip')))
+                    self.assertFalse(any('exec-out' in c for c in calls))
+                    raise
             archives = list(Path(tmp).glob('myron-runtime-gaps-*.zip'))
             self.assertEqual(len(archives), 1)
             with zipfile.ZipFile(archives[0]) as z:
@@ -50,12 +58,13 @@ class CaptureTests(unittest.TestCase):
             return calls, entries, list(Path(tmp).glob('myron-bugreport-*.zip'))
 
     def test_unprivileged_denial_is_not_valid_btf(self):
-        calls, entries, _ = self.run_capture(denied=True)
+        calls, entries, _ = self.run_capture(['--root', 'none'], denied=True)
         self.assertNotIn('vmlinux.btf', entries)
         self.assertIn('vmlinux.btf.error.txt', entries)
         report = json.loads(entries['capture-status.json'])
         self.assertTrue(report['checks']['kernel.txt']['permission_denied'])
         self.assertEqual(report['root_mode'], 'none')
+        self.assertFalse(report['root_preflight_verified'])
         self.assertFalse(any('root' in c or 'su -c' in c[-1] for c in calls))
 
     def test_valid_btf_and_bugreport(self):
@@ -70,7 +79,26 @@ class CaptureTests(unittest.TestCase):
 
     def test_missing_root_stops(self):
         with self.assertRaisesRegex(SystemExit, 'Root unavailable'):
-            self.run_capture(['--root', 'su'], root_uid=b'2000')
+            self.run_capture(root_uid=b'2000')
+
+    def test_default_su_wraps_all_evidence_commands(self):
+        calls, entries, _ = self.run_capture()
+        evidence = [c for c in calls if 'shell' in c or 'exec-out' in c]
+        self.assertTrue(evidence)
+        self.assertTrue(all(c[-1].startswith('su -c ') for c in evidence))
+        self.assertNotIn(['adb', 'root'], calls)
+        report = json.loads(entries['capture-status.json'])
+        self.assertEqual(report['root_mode'], 'su')
+        self.assertTrue(report['root_preflight_verified'])
+        self.assertEqual(entries['vmlinux.btf'], BTF)
+
+    def test_root_authorization_timeout_stops(self):
+        with self.assertRaisesRegex(SystemExit, 'Root authorization timed out'):
+            self.run_capture(root_timeout=True)
+
+    def test_failed_root_command_stops_even_with_zero_uid_output(self):
+        with self.assertRaisesRegex(SystemExit, 'Root unavailable'):
+            self.run_capture(root_returncode=1)
 
     def test_explicit_adb_root_is_checked(self):
         calls, _, _ = self.run_capture(['--root', 'adb'])
