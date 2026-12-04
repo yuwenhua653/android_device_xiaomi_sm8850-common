@@ -1,5 +1,7 @@
 # Audio
-/dev/socket/audio_holder_socket_0 u:object_r:audio_socket:s0
+/dev/socket/audio_holder_socket_0           u:object_r:audio_socket:s0
+/data/vendor/audiox(/.*)?                   u:object_r:vendor_v4a_audio_data_file:s0
+/(vendor|system/vendor)/bin/init\.v4a\.sh   u:object_r:vendor_qti_init_shell_exec:s0
 
 # Battery
 /(vendor|system/vendor)/bin/batterysecret u:object_r:batterysecret_exec:s0
@@ -86,6 +88,9 @@
 /dev/migt u:object_r:migt_dev:s0
 /sys/module/metis/parameters(/.*)? u:object_r:sysfs_migt:s0
 
+# MFIDOCA
+/(odm|vendor/odm|system/vendor)/bin/fidoca    u:object_r:hal_mfidoca_default_exec:s0
+
 # Micharge
 /(vendor|system/vendor)/bin/hw/vendor.xiaomi.hardware.micharge-service-dummy u:object_r:hal_micharge_default_exec:s0
 /dev/smart_charge_cdev u:object_r:vendor_smart_charge_device:s0
@@ -98,6 +103,9 @@
 
 # Perf
 /sys/kernel/reserve_pool(/.*)? u:object_r:vendor_sysfs_perf:s0
+
+# Power
+/(vendor|system/vendor)/bin/hw/android\.hardware\.power-service-qti u:object_r:hal_power_default_exec:s0
 
 # QRTR Lookup
 /vendor/bin/qrtr-lookup   u:object_r:vendor_qrtr_lookup_exec:s0
@@ -123,6 +131,9 @@
 /sys/devices/virtual/thermal/thermal_message/torch_real_level u:object_r:sys_thermal_torch_real_level:s0
 /sys/devices/virtual/thermal/thermal_message/wifi_limit u:object_r:sys_thermal_wifi_limit:s0
 /sys/powersave(/.*)? u:object_r:sysfs_power_save:s0
+
+# Tidad
+/(odm|vendor/odm|system/vendor)/bin/tidad     u:object_r:hal_tidaservice_default_exec:s0
 
 # Touch
 /(odm|vendor/odm|vendor|system/vendor)/bin/ear_sensor                   u:object_r:touchreport_exec:s0

@@ -1,6 +1,7 @@
 ## All proprietary files from this list, unless pinned and noted otherwise,
-## are from Xiaomi 17 Pro Max (OS3.0.319.0.WPBCNXM). 
+## are from Redmi K90 Pro Max (OS3.0.306.0.WPMCNXM). 
 
+# libframemaster.so is commonized due to unique requirements on myron (D2/novatek visdisplaysrv)
 # libmialgo.so and libcamxcommonutils are on device specific
 
 # ACDB
@@ -93,6 +94,8 @@ vendor/lib64/libagmmixer.so
 # Audio
 odm/etc/audio/silent-3sec.wav
 odm/lib64/libcrussp.so
+odm/lib64/libfcsam.so
+odm/lib64/libmiam.so;FIX_SONAME
 odm/lib64/libtfacal.so
 odm/lib64/libwindns.so
 vendor/bin/hw/audiohalservice.qti
@@ -218,7 +221,6 @@ odm/etc/backend_conf.xml
 odm/etc/usecaseKvManager.xml
 vendor/etc/audio/sku_canoe/adsp_sleep_monitor.conf
 vendor/etc/audio/sku_canoe/audio_effects_config_stub.xml
-vendor/etc/audio/sku_canoe/audio_effects_config.xml
 vendor/etc/audio/sku_canoe/audio_effects.conf
 vendor/etc/audio/sku_canoe/audio_effects.xml
 vendor/etc/audio/sku_canoe/mixer_paths_canoe_mtp.xml
@@ -260,7 +262,6 @@ vendor/etc/vintf/manifest/bttpi-saidl.xml
 vendor/etc/vintf/manifest/fm_hci.xml
 vendor/etc/vintf/manifest/manifest_btaudiocoreservices_qti.xml
 vendor/etc/vintf/manifest/vendor.qti.hardware.bluetooth.btavsprovider.xml
-vendor/etc/vintf/manifest/vendor.qti.hardware.bluetooth.xpanprovider.xml
 vendor/lib64/btaudio_offload_if.so
 vendor/lib64/hw/android.hardware.bluetooth.audio_sw.so;DISABLE_DEPS
 vendor/lib64/hw/android.hardware.bluetooth.audio-impl-qti.so
@@ -302,6 +303,7 @@ vendor/etc/vintf/manifest/vendor.xiaomi.hardware.aidl.intentaware-service.xml
 vendor/etc/vintf/manifest/vendor.xiaomi.hardware.aidlbgservice-service.xml
 vendor/etc/vintf/manifest/vendor.xiaomi.hardware.camera.mivimessage-service.xml
 vendor/etc/vintf/manifest/vendor.xiaomi.hardware.dynamiccameraserver.xml
+vendor/etc/vintf/manifest/vendor.xiaomi.hardware.misys.common.xml
 vendor/etc/vintf/manifest/vendor.xiaomi.hardware.postprocservice-service.xml
 vendor/etc/vintf/manifest/vendor.xiaomi.hardware.quickcamera.xml
 vendor/framework/androidx.camera.extensions.impl.jar
@@ -373,6 +375,7 @@ vendor/etc/charger_diag.cfg
 
 # CIT Sensor
 odm/bin/hw/vendor.xiaomi.sensor.citsensorservice.aidl
+odm/etc/cit_param_config.json
 odm/etc/init/vendor.xiaomi.sensor.citsensorservice.aidl.rc
 odm/etc/vintf/manifest/vendor.xiaomi.sensor.citsensorservice.aidl.xml
 
@@ -555,6 +558,9 @@ vendor/lib64/libqdi.so
 vendor/lib64/vendor.qti.data.factoryservice-V2-ndk.so
 vendor/lib64/vendor.qti.hardware.data.cneaidlservice.internal.server-V2-ndk.so
 
+# Data (IPACM)
+vendor/etc/vintf/manifest/vendor.qti.hardware.tetheroffload.service.xml
+
 # Display
 vendor/etc/displayconfig/display_id_4630946850534658451.xml
 vendor/etc/displayconfig/display_id_4630946916234099603.xml
@@ -690,6 +696,7 @@ odm/lib64/libdither.so
 odm/lib64/libeyecare.so
 odm/lib64/libflatmode.so
 odm/lib64/libfpsmonitor.so
+odm/lib64/libframemasterintf.so
 odm/lib64/libhistprocess.so
 odm/lib64/libmi_dspp.so
 odm/lib64/libmi-stc-HW-modulate.so
@@ -705,6 +712,7 @@ odm/lib64/libsdr2hdr.so
 odm/lib64/libsre.so
 odm/lib64/libtruetone.so
 odm/lib64/libvideomode.so
+odm/lib64/vendor.xiaomi.hardware.framemaster-V1-ndk.so
 vendor/bin/displayfeature
 vendor/bin/hw/vendor.xiaomi.hardware.displayfeature_aidl-service
 vendor/etc/init/vendor.xiaomi.hardware.displayfeature_aidl-service.rc
@@ -715,6 +723,11 @@ vendor/lib64/libdisplayfeatureservice.so
 vendor/lib64/vendor.xiaomi.hardware.displayfeature_aidl-V2-ndk.so
 
 # Dolby
+odm/etc/dolby/dax-default-spatializer.xml
+odm/etc/dolby/dax-default.xml
+odm/etc/surfaceflinger/dolby_vision.cfg
+odm/vendor/etc/dolby_vision.cfg
+odm/vendor/persist/display/dolby_vision.cfg
 vendor/bin/hw/vendor.dolby.dms.service
 vendor/bin/hw/vendor.dolby.media.c2-default-service-dax
 vendor/etc/init/dms-service.rc
@@ -1013,6 +1026,7 @@ vendor/bin/init.kernel.post_boot-canoe_5_2.sh
 vendor/bin/init.kernel.post_boot-canoe_6_1.sh
 vendor/bin/init.kernel.post_boot-canoe_default_6_2.sh
 vendor/bin/init.kernel.post_boot-canoe.sh
+vendor/bin/init.kernel.post_boot-memory.sh
 vendor/bin/init.kernel.post_boot.sh
 vendor/bin/init.qti.kernel.sh
 vendor/bin/init.qti.write.sh
@@ -1141,13 +1155,30 @@ vendor/lib64/libqti-MemHal-client.so
 vendor/lib64/vendor.qti.MemHal-V1-ndk.so
 
 # Mlipay
+odm/bin/fidoca
 odm/bin/mlipayd
+odm/bin/mtd
+odm/bin/tidad
+odm/etc/init/vendor.xiaomi.hardware.aidl.tidaservice-service.rc
+odm/etc/init/vendor.xiaomi.hardware.mfidoca-service.rc
 odm/etc/init/vendor.xiaomi.hardware.mlipay-service.rc
+odm/etc/vintf/manifest/manifest_vendor.xiaomi.hardware.aidl.mtdservice.xml
+odm/etc/vintf/manifest/manifest_vendor.xiaomi.hardware.aidl.tidaservice.xml
+odm/etc/vintf/manifest/manifest_vendor.xiaomi.hardware.mfidoca.xml
 odm/etc/vintf/manifest/manifest_vendor.xiaomi.hardware.mlipay.xml
+odm/lib64/libmfido.so
 odm/lib64/libmlipay.so
+odm/lib64/libmt.so
+odm/lib64/libtida.so
 odm/lib64/libwvkeybox.so
 odm/lib64/vendor.xiaomi.hardware.idmanager-V1-ndk.so
+vendor/lib64/libcppcose_rkp.so:vendor/lib64/libcppcose_rkp-sm8850.so;FIX_SONAME
+vendor/lib64/libkeymint_remote_prov_support.so:vendor/lib64/libkeymint_remote_prov_support-sm8850.so;FIX_SONAME
+vendor/lib64/libkeymint_support.so:vendor/lib64/libkeymint_support-sm8850.so;FIX_SONAME
+vendor/lib64/libkeymint.so:vendor/lib64/libkeymint-sm8850.so;FIX_SONAME
 vendor/lib64/vendor.xiaomi.hardware.aidl.mtdservice-V1-ndk.so
+vendor/lib64/vendor.xiaomi.hardware.aidl.tidaservice-V1-ndk.so
+vendor/lib64/vendor.xiaomi.hardware.mfidoca-V1-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.mlipay-V1-ndk.so
 
 # Native public libraries
@@ -1186,6 +1217,8 @@ vendor/lib64/libQnnSystem.so
 odm/bin/hw/android.hardware.nqnfc-service.nxp
 odm/etc/init/nfc2-service-nxp.rc
 odm/etc/libnfc-nci.conf:vendor/etc/libnfc-nci.conf
+odm/etc/libnfc-nxp_RF.conf:vendor/etc/libnfc-nxp_RF.conf
+odm/etc/libnfc-nxp_RF.conf:vendor/libnfc-nxp_RF.conf
 odm/etc/libnfc-nxp.conf:vendor/etc/libnfc-nxp.conf
 odm/etc/vintf/manifest/nfc2-service-nxp.xml
 odm/lib64/nfc_nci.st21nfc.st.so
@@ -1220,80 +1253,26 @@ vendor/lib64/vendor.qti.memory.pasrmanager@1.1.so
 
 # Performance
 vendor/bin/hw/vendor.qti.hardware.perf2-hal-service
-vendor/bin/poweropt-service
-vendor/etc/init/poweropt-service.rc
 vendor/etc/init/vendor.qti.hardware.perf2-hal-service.rc
-vendor/etc/lm/PrefAppsFeature.xml
-vendor/etc/lm/prekill/prekill_2GB.data
-vendor/etc/lm/prekill/prekill_4GB.data
-vendor/etc/lm/prekill/prekill_6GB.data
-vendor/etc/lm/PreKillFeature.xml
-vendor/etc/lm/ProCompFeature.xml
-vendor/etc/lm/QGPE.xml
-vendor/etc/lm/QGPEActionMap.xml
-vendor/etc/perf/avcsysnodesconfigs.xml
 vendor/etc/perf/commonresourceconfigs.xml
 vendor/etc/perf/commonsysnodesconfigs.xml
-vendor/etc/perf/factorsconfig.xml
 vendor/etc/perf/perfboostsconfig.xml
-vendor/etc/perf/perfboostselection.xml
-vendor/etc/perf/perfconfigstore.xml
-vendor/etc/perf/qapeboostsconfig.xml
-vendor/etc/perf/qapeconfigstore.xml
-vendor/etc/perf/qapegameconfig.txt
 vendor/etc/perf/targetconfig.xml
 vendor/etc/perf/targetresourceconfigs.xml
 vendor/etc/perf/targetsysnodesconfigs.xml
-vendor/etc/perf/testcommonresourceconfigs.xml
-vendor/etc/perf/thermalbreakboostconfig.xml
-vendor/etc/pwr/CameraPowerOptFeature.xml
-vendor/etc/pwr/GamePowerOptFeature.xml
-vendor/etc/pwr/OffScreenPowerOptFeature.xml
-vendor/etc/pwr/PowerFeatureConfig.xml
-vendor/etc/pwr/PSMPowerOptFeature.xml
-vendor/etc/pwr/VideoPowerOptFeature.xml
 vendor/etc/vintf/manifest/vendor.qti.hardware.perf2.xml
-vendor/etc/vintf/manifest/vendor.qti.hardware.power.powermodule.xml
-vendor/lib64/libaodoptfeature.so
-vendor/lib64/libcamerapoweroptfeature.so
-vendor/lib64/libgamepoweroptfeature.so
-vendor/lib64/liblearningmodule.so
-vendor/lib64/liblmutils-ns.so
-vendor/lib64/libmemperfd.so
-vendor/lib64/libmeters-ns.so
-vendor/lib64/libmeters.so
-vendor/lib64/liboffscreenpoweroptfeature.so
 vendor/lib64/libperf-thermalprovider.so
 vendor/lib64/libperfconfig.so
-vendor/lib64/libperfdb.so
 vendor/lib64/libperfioctl.so
-vendor/lib64/libpowercallback.so
-vendor/lib64/libpowercore.so
-vendor/lib64/libprefapps.so
-vendor/lib64/libprekill.so
-vendor/lib64/libprocomp.so
-vendor/lib64/libpsmoptfeature.so
 vendor/lib64/libq-perflog.so
-vendor/lib64/libqti-appclassifier.so
 vendor/lib64/libqti-engine-loader.so
-vendor/lib64/libqti-jankrescue.so
-vendor/lib64/libqti-lllite.so
 vendor/lib64/libqti-perfd-client.so
 vendor/lib64/libqti-perfd.so
-vendor/lib64/libqti-perfextn-intf.so
-vendor/lib64/libqti-qape-engine.so
-vendor/lib64/libqti-qesdk-secure.so
 vendor/lib64/libqti-s3tf.so
 vendor/lib64/libqti-scenariod.so
 vendor/lib64/libqti-sslite.so
 vendor/lib64/libqti-util.so
-vendor/lib64/libqti-utils.so
-vendor/lib64/libreffeature.so
-vendor/lib64/libskewknob.so
-vendor/lib64/libstandbyfeature.so
-vendor/lib64/libvideooptfeature.so
 vendor/lib64/vendor.qti.hardware.perf2-V1-ndk.so
-vendor/lib64/vendor.qti.hardware.power.powermodule-V1-ndk.so
 
 # Peripheral manager
 vendor/bin/pm-proxy
@@ -1350,18 +1329,6 @@ vendor/bin/init.qti.qcv.sh
 vendor/etc/init/init.qti.qcv.rc
 
 # QESDK
-vendor/etc/seccomp_policy/qesdksec.policy
-vendor/lib64/libqesdk_manager.so
-vendor/lib64/libqesdk_qshsession.so
-vendor/lib64/libqesdk2_0.so
-vendor/lib64/libqesdoem_query_sys.so
-vendor/lib64/vendor.qti.qesdhal-impl.so
-vendor/lib64/vendor.qti.qesdhal@1.0.so
-vendor/lib64/vendor.qti.qesdhal@1.1.so
-vendor/lib64/vendor.qti.qesdhal@1.2.so
-vendor/lib64/vendor.qti.qesdhal@1.3.so
-vendor/lib64/vendor.qti.qesdhalaidl-V2-ndk.so
-vendor/lib64/vendor.qti.qesdsys-V3-ndk.so
 vendor/lib64/vendor.qti.qesdsys-V4-ndk.so
 
 # QMI
@@ -1391,7 +1358,6 @@ vendor/lib64/libqmiservices.so
 vendor/lib64/libqsocket.so
 
 # QSAP mpam
-vendor/bin/qsap_mpamsvc
 vendor/etc/init/vendor.qsap.mpamsvc.rc
 vendor/etc/mpam/MPAMOptConfig.xml
 vendor/etc/mpam/config.json
@@ -1399,7 +1365,6 @@ vendor/etc/mpam/usecases_full.json
 vendor/etc/seccomp_policy/qsap_mpamsvc.policy
 
 # QSAP service
-vendor/bin/qsap_qapeservice
 vendor/etc/init/vendor.qsap.qapeservice.rc
 vendor/etc/seccomp_policy/qsap_qapeservice.policy
 
@@ -1492,7 +1457,8 @@ system_ext/framework/vendor.qti.ims.rcsconfig-V2.0-java.jar
 system_ext/framework/vendor.qti.ims.rcsconfig-V2.1-java.jar
 system_ext/framework/vendor.qti.ims.rcssipaidlservice-V1-java.jar
 system_ext/framework/vendor.qti.ims.rcsuceaidlservice-V1-java.jar
-system_ext/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk
+# myron_global 16 BP2A.250605.031.A3 OS3.0.3.0.WPMIDXM
+system_ext/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk|9f3e00bb256137c99efe71734a24ac9b243b1044
 system_ext/priv-app/QtiTelephony/QtiTelephony.apk;REQUIRED=QtiTelephonyCompat
 system/etc/permissions/uimremoteclient.xml
 system/etc/permissions/uimremoteserver.xml
@@ -1676,7 +1642,6 @@ vendor/etc/init/android.hardware.secure_element-service.qti.rc
 vendor/etc/permissions/com.android.se.xml
 vendor/etc/vintf/manifest/android.hardware.secure_element.xml
 vendor/etc/vintf/manifest/secure_element-service.xml
-vendor/etc/hal_uuid_map_config.xml;SYMLINK=hal_uuid_map_pudding.xml,hal_uuid_map_pandora.xml,hal_uuid_map_popsicle.xml,hal_uuid_map_nezha.xml,hal_uuid_map_myron.xml,hal_uuid_map_byron.xml,hal_uuid_map_athens.xml,hal_uuid_map_songyuan.xml;TRYSRCFIRST
 vendor/lib64/hw/libEseUtils.so
 vendor/lib64/libesesbprovision.so
 vendor/lib64/libGPQeSE.so
@@ -1792,10 +1757,16 @@ vendor/lib64/libtime_genoff.so
 
 # TouchFeature
 odm/bin/hw/vendor.xiaomi.hw.touchfeature-service
+odm/bin/toucheventcheck
 odm/etc/init.panel_info.sh
 odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc
 odm/etc/vintf/manifest/vendor.xiaomi.hw.touchfeature-service.xml
 odm/lib64/libtensorflowlite_touch_c.so
+odm/lib64/libtouchreport_alg_fts.so;FIX_SONAME
+odm/lib64/libtouchreport_alg.so
+odm/lib64/libtouchreport_hal.so
+odm/lib64/libtouchreport_sensor.so
+odm/lib64/libtouchreport.so
 
 # Trusted User Interface
 vendor/bin/hw/vendor.qti.hardware.trustedui-aidl-service-qti
@@ -1823,6 +1794,9 @@ vendor/lib64/vendor.qti.hardware.qteeconnector@1.0.so
 
 # Trustzone
 vendor/app/TrustZoneAccessService/TrustZoneAccessService.apk
+
+# USB
+vendor/etc/usb_compositions.conf
 
 # Uevent
 odm/etc/ueventd.rc;MODULE=ueventd-odm.rc
