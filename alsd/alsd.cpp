@@ -11,6 +11,7 @@
 #include <log/log.h>
 #include <unistd.h>
 
+#include <algorithm>
 #include <cerrno>
 #include <cstdio>
 #include <cstdlib>
@@ -32,6 +33,8 @@ constexpr char kBacklightPanel1[] =
 
 constexpr long kPeriodMs = 300;
 constexpr long kIdlePeriodMs = 1500;
+constexpr long kMaxReconnectMs = 30000;
+constexpr unsigned kStableRequests = 10;
 
 void sleepMs(long ms) {
     timespec ts = {ms / 1000, (ms % 1000) * 1000000};
@@ -52,6 +55,9 @@ int readBacklightFd(int fd) {
 }  // namespace
 
 int main() {
+    long reconnectMs = kIdlePeriodMs;
+    bool waitingForService = false;
+
     while (true) {
         int fd0 = open(kBacklightPanel0, O_RDONLY | O_CLOEXEC);
         int fd1 = open(kBacklightPanel1, O_RDONLY | O_CLOEXEC);
@@ -63,21 +69,25 @@ int main() {
             continue;
         }
 
-        ::ndk::SpAIBinder binder(AServiceManager_waitForService(kServiceName));
-        std::shared_ptr<ICitSensorService> service = ICitSensorService::fromBinder(binder);
+        // init starts the vendor service in class late_start.
+        auto service = ICitSensorService::fromBinder(
+                ::ndk::SpAIBinder(AServiceManager_checkService(kServiceName)));
 
         if (!service) {
-            ALOGE("Failed to connect to %s, retrying...", kServiceName);
+            if (!waitingForService) ALOGI("Waiting for %s", kServiceName);
+            waitingForService = true;
             if (fd0 >= 0) close(fd0);
             if (fd1 >= 0) close(fd1);
             sleepMs(kIdlePeriodMs);
             continue;
         }
 
+        waitingForService = false;
         ALOGI("Connected to citsensorservice (fd0: %d, fd1: %d)", fd0, fd1);
 
         int lastDbv = -1;
         int lastDisplayId = -1;
+        unsigned completedRequests = 0;
 
         while (true) {
             int dbv0 = readBacklightFd(fd0);
@@ -121,11 +131,17 @@ int main() {
                 break;
             }
 
+            // The RGB worker can die after the first Binder call returns.
+            if (completedRequests < kStableRequests && ++completedRequests == kStableRequests)
+                reconnectMs = kIdlePeriodMs;
             sleepMs(kPeriodMs);
         }
 
         if (fd0 >= 0) close(fd0);
         if (fd1 >= 0) close(fd1);
+        service.reset();
+        sleepMs(reconnectMs);
+        reconnectMs = std::min(reconnectMs * 2, kMaxReconnectMs);
     }
 
     return 0;
