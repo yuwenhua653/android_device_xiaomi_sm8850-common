@@ -6,6 +6,15 @@
 - Redmi K90 Pro Max / POCO F8 Ultra (`myron`)
 - [Xiaomi 17 Ultra](https://github.com/yuwenhua653/android_device_xiaomi_nezha/tree/nazha) (`nezha`)
 
+## Building the shared kernel
+
+Myron and Nezha source builds include [the common kernel configuration](kernel/BoardConfigKernel.mk).
+It selects `gki_defconfig`, `vendor/canoe_GKI.config` and
+`vendor/$(PRODUCT_DEVICE)_GKI.config` in that order. The ordered external
+module catalogs live in `kernel/xiaomi/sm8850-modules/android/<device>-native/external-modules.list`.
+Keep the board's DTB and DTBO rules and partition load lists with the product.
+Use separate output directories when switching devices.
+
 ## Xiaomi 17 Ultra (nezha)
 
 The Evolution X product is `lineage_nezha`. It uses blobs from the Chinese

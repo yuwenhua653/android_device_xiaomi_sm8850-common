@@ -9,8 +9,13 @@ BOARD_BOOTCONFIG := androidboot.hardware=qcom androidboot.hypervisor.protected_v
 
 # Kernel
 ifeq ($(strip $(TARGET_FORCE_PREBUILT_KERNEL)),)
-include kernel/xiaomi/sm8850/android/nezha-native/BoardConfigKernel.mk
-include kernel/xiaomi/sm8850/android/nezha-native/BoardConfigModules.mk
+include $(COMMON_PATH)/kernel/BoardConfigKernel.mk
+include $(TARGET_KERNEL_SOURCE)/android/nezha-native/BoardConfigModules.mk
+
+# Kbuild changes directories for each module. Anchor relative outputs at the ROM root.
+ifeq ($(filter /%,$(OUT_DIR)),)
+override KERNEL_BUILD_OUT_PREFIX := $(abspath .)/
+endif
 
 BOARD_KERNEL_SEPARATED_DTBO := true
 BOARD_DTBO_CFG := $(DEVICE_PATH)/configs/dtbo.cfg
