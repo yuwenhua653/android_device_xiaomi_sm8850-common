@@ -30,7 +30,6 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.sensor.proximity.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.proximity.xml
 
 PRODUCT_ODM_PROPERTIES += \
-    persist.vendor.fingerprint.type=udfps \
     vendor.display.enable_cwb_notify_sensor=1
 
 PRODUCT_VENDOR_PROPERTIES += \

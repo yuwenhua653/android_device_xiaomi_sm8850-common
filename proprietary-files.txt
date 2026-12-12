@@ -179,7 +179,7 @@ vendor/lib64/libmcs.so
 vendor/lib64/libmikaraoke.so
 vendor/lib64/libmis6.so
 vendor/lib64/libmisfpsop.so
-vendor/lib64/libmisight.so
+vendor/lib64/libmisight.so;RECOVERY_AVAILABLE
 vendor/lib64/libmisops.so
 vendor/lib64/libmisoundfx_aosp_aidl_ext.so;SYMLINK=vendor/lib64/soundfx/libmisoundfx_aosp_aidl.so
 vendor/lib64/libmisoundsa_multichannel.so
@@ -1704,6 +1704,7 @@ odm/etc/init.panel_info.sh
 odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc
 odm/etc/vintf/manifest/vendor.xiaomi.hw.touchfeature-service.xml
 odm/lib64/libtensorflowlite_touch_c.so
+odm/lib64/libtensorflowlite_touch_c.so:recovery/root/vendor/odm/lib64/libtensorflowlite_touch_c.so;MAKE_COPY_RULE_ONLY
 
 # Trusted User Interface
 vendor/bin/hw/vendor.qti.hardware.trustedui-aidl-service-qti
