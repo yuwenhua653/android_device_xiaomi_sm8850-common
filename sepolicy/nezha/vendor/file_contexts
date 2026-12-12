@@ -1,0 +1,20 @@
+# ST NFC
+/(odm|vendor/odm)/bin/hw/android\.hardware\.nfc-service-st u:object_r:hal_nfc_default_exec:s0
+/dev/mifp_id u:object_r:vendor_fingerprint_device:s0
+
+# DSP and neural network libraries
+/odm/lib/rfsa/adsp/libCalculator_skel\.so u:object_r:same_process_hal_file:s0
+/odm/lib/rfsa/adsp/libQnnHtpV81Skel\.so u:object_r:same_process_hal_file:s0
+/odm/lib/rfsa/adsp/libSnpeHtpV81Skel\.so u:object_r:same_process_hal_file:s0
+/odm/lib64/libPlatformValidatorShared\.so u:object_r:same_process_hal_file:s0
+/odm/lib64/libQnnHtp\.so u:object_r:same_process_hal_file:s0
+/odm/lib64/libQnnHtpNetRunExtensions\.so u:object_r:same_process_hal_file:s0
+/odm/lib64/libQnnHtpV81Stub\.so u:object_r:same_process_hal_file:s0
+/odm/lib64/libQnnSystem\.so u:object_r:same_process_hal_file:s0
+/odm/lib64/libSNPE\.so u:object_r:same_process_hal_file:s0
+/odm/lib64/libSnpeHta\.so u:object_r:same_process_hal_file:s0
+/odm/lib64/libSnpeHtpPrepare\.so u:object_r:same_process_hal_file:s0
+/odm/lib64/libSnpeHtpV81CalculatorStub\.so u:object_r:same_process_hal_file:s0
+/odm/lib64/libSnpeHtpV81Stub\.so u:object_r:same_process_hal_file:s0
+
+/(odm|vendor/odm)/bin/hw/android\.hardware\.gnss-aidl-service-qti u:object_r:vendor_hal_gnss_qti_exec:s0

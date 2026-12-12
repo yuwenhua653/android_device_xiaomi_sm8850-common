@@ -8,6 +8,7 @@ cc_library {
     name: "libudfpshandler",
     vendor: true,
     srcs: ["UdfpsHandler.cpp"],
+    include_dirs: ["frameworks/native/include"],
     shared_libs: [
         "libbase",
         "libsensorndkbridge",

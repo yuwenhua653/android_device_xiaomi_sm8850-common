@@ -312,7 +312,6 @@ PRODUCT_PACKAGES += \
 # Rootdir
 PRODUCT_PACKAGES += \
     charger_fstab.qcom \
-    fstab.qcom \
     init.recovery.qcom.rc \
     init.qcom.rc \
     init.target.rc \
@@ -320,8 +319,25 @@ PRODUCT_PACKAGES += \
     init.xiaomi.rc \
     ueventd.qcom.rc
 
+ifeq ($(TARGET_PRODUCT),lineage_nezha)
+PRODUCT_PACKAGES += \
+    fstab.nezha \
+    init.nezha.rc \
+    libnezha_wfd_input_shim \
+    libgui_shim
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/etc/fstab.nezha:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
+
+# Keep Nezha's display and camera resources in the target APKs.
+DEVICE_PACKAGE_OVERLAYS := $(LOCAL_PATH)/overlay/nezha $(DEVICE_PACKAGE_OVERLAYS)
+PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += $(LOCAL_PATH)/overlay/nezha
+else
+PRODUCT_PACKAGES += fstab.qcom
+
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/fstab.qcom:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.qcom
+endif
 
 # ViPER4Android
 PRODUCT_PACKAGES += \

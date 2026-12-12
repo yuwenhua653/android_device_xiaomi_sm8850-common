@@ -1,0 +1,1 @@
+allow hal_audio_default vendor_nezha_speaker_status:file { getattr open read };

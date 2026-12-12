@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <dimen name="rounded_corner_content_padding">100px</dimen>
+    <dimen name="status_bar_padding_top">38px</dimen>
+    <!-- Micrometres per pixel at 419.25723 xdpi. -->
+    <item name="pixel_pitch" type="dimen" format="float">60.5833</item>
+</resources>

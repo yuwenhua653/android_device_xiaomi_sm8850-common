@@ -395,6 +395,7 @@ class XiaomiSM8850UdfpsHander : public UdfpsHandler {
         ASensorEventQueue_disableSensor(mProxQueue, mProxSensor);
         mProxSensorEnabled = false;
         mProxTrusted = false;
+        ALooper_wake(mProxLooper);
         mProxCv.notify_all();
         LOG(INFO) << "Proximity sensor disabled (screen on)";
     }
@@ -416,9 +417,10 @@ class XiaomiSM8850UdfpsHander : public UdfpsHandler {
             }
         }
 
-        if (!proximitySetup()) {
-            LOG(ERROR) << "No usable proximity sensor, FOD presses will not be gated";
-            mProxUnavailable = true;
+        mProxCv.wait(lock, [this]() {
+            return mProxQueue != nullptr || mProxUnavailable;
+        });
+        if (mProxUnavailable) {
             return;
         }
 
@@ -480,6 +482,15 @@ class XiaomiSM8850UdfpsHander : public UdfpsHandler {
     void proximityPollThread() {
         std::unique_lock<std::mutex> lock(mProxMutex);
 
+        // Prepare and poll the thread-local Looper on this same thread.
+        if (!proximitySetup()) {
+            LOG(ERROR) << "No usable proximity sensor, FOD presses will not be gated";
+            mProxUnavailable = true;
+            mProxCv.notify_all();
+            return;
+        }
+        mProxCv.notify_all();
+
         for (;;) {
             mProxCv.wait(lock, [this]() { return mProxSensorEnabled || mProxUnavailable; });
             if (mProxUnavailable) {
@@ -490,13 +501,23 @@ class XiaomiSM8850UdfpsHander : public UdfpsHandler {
             auto waitMs = std::chrono::duration_cast<std::chrono::milliseconds>(
                                   mProxTrustAt - std::chrono::steady_clock::now())
                                   .count();
-            if (waitMs < 1) {
+            if (mProxTrusted) {
+                waitMs = -1;  // Block until a sensor event or explicit wake.
+            } else if (waitMs < 1) {
                 waitMs = 1;
             }
 
             lock.unlock();
-            ALooper_pollOnce(static_cast<int>(waitMs), nullptr, nullptr, nullptr);
+            const int result = ALooper_pollOnce(
+                    static_cast<int>(waitMs), nullptr, nullptr, nullptr);
             lock.lock();
+            if (result == ALOOPER_POLL_ERROR) {
+                LOG(ERROR) << "Proximity Looper failed; disabling proximity gate";
+                disableProximityLocked();
+                mProxUnavailable = true;
+                mProxCv.notify_all();
+                return;
+            }
 
             if (!mProxSensorEnabled) {
                 /* Screen turned on while we were polling. */

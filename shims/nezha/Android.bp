@@ -1,0 +1,23 @@
+// SPDX-License-Identifier: Apache-2.0
+
+cc_library_shared {
+    name: "libnezha_wfd_input_shim",
+    srcs: ["MotionEvent.cpp"],
+    compile_multilib: "64",
+    system_ext_specific: true,
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+    include_dirs: ["frameworks/native/include"],
+    header_libs: [
+        "libbase_headers",
+        "libbinder_headers",
+        "libutils_headers",
+    ],
+    // Input.h uses the generated input constant and enum declarations.
+    static_libs: ["inputconstants-cpp"],
+    // libinput also exports the libui-types headers used by Input.h.
+    shared_libs: ["libinput"],
+}

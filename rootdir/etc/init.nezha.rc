@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# Fingerprint
+on boot
+    chown system system /dev/mifp_id
+    chmod 0660 /dev/mifp_id
+    chown system system /sys/class/touch/touch_dev/fod_press_status
+    chmod 0660 /sys/class/touch/touch_dev/fod_press_status
+
+on post-fs-data
+    mkdir /data/vendor/misc/mi_fp 0770 system system
+    mkdir /mnt/vendor/persist/mi_fp 0770 system system
+    mkdir /data/vendor/fpdata 0770 system system
+    mkdir /data/vendor/fpdump/qfs4008 0770 system system
+
+# Boot diagnostics
+on post-fs
+    start nezha_boottrace
+    start nezha_bootstate
+
+service nezha_boottrace /system/bin/sh -c "mkdir -p /metadata/nezha-boottrace; chmod 0700 /metadata/nezha-boottrace; exec /system/bin/logcat -b all -v threadtime -f /metadata/nezha-boottrace/logcat.txt -r 1024 -n 3 audioadsprpcd:S *:V"
+    user root
+    group root log readproc
+    seclabel u:r:su:s0
+    disabled
+    oneshot
+
+service nezha_bootstate /system/bin/sh -c "sleep 20; mkdir -p /metadata/nezha-boottrace; getprop > /metadata/nezha-boottrace/properties.txt; ps -A -T > /metadata/nezha-boottrace/processes.txt; cat /proc/1/stack > /metadata/nezha-boottrace/init-stack.txt; dmesg > /metadata/nezha-boottrace/kernel.txt"
+    user root
+    group root log readproc
+    seclabel u:r:su:s0
+    disabled
+    oneshot
