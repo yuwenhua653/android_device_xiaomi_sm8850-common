@@ -44,12 +44,15 @@ AUDIO_FEATURE_ENABLED_GKI := true
 AUDIO_FEATURE_ENABLED_INSTANCE_ID := true
 AUDIO_FEATURE_ENABLED_MCS := true
 AUDIO_FEATURE_ENABLED_SVA_MULTI_STAGE := true
-#BOARD_SUPPORTS_OPENSOURCE_STHAL := true
-#BOARD_SUPPORTS_SOUND_TRIGGER := true
 BOARD_USES_ALSA_AUDIO := true
+ifeq ($(TARGET_DEVICE),myron)
+BOARD_SUPPORTS_OPENSOURCE_STHAL := true
+BOARD_SUPPORTS_SOUND_TRIGGER := true
+else
 TARGET_PROVIDES_AUDIO_HAL := true
 TARGET_PROVIDES_LIBAGM := true
 TARGET_PROVIDES_LIBAR_PAL := true
+endif
 
 # Boot
 BOARD_BOOT_HEADER_VERSION := 4
@@ -153,7 +156,9 @@ SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/public
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/private
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
 
-ifeq ($(TARGET_DEVICE),nezha)
+ifeq ($(TARGET_DEVICE),myron)
+BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/myron/vendor
+else ifeq ($(TARGET_DEVICE),nezha)
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/nezha/public
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/nezha/private
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/nezha/vendor
@@ -190,8 +195,11 @@ DEVICE_MATRIX_FILE := hardware/qcom-caf/common/compatibility_matrix_aidl.xml
 
 DEVICE_MANIFEST_SKUS := canoe
 DEVICE_MANIFEST_CANOE_FILES := \
-    $(COMMON_PATH)/configs/vintf/manifest_xiaomi.xml \
-    $(COMMON_PATH)/configs/vintf/manifest_canoe.xml
+    $(COMMON_PATH)/configs/vintf/manifest_xiaomi.xml
+# The OS4 secure-element service supplies its own eSE1 declaration.
+ifneq ($(TARGET_DEVICE),myron)
+DEVICE_MANIFEST_CANOE_FILES += $(COMMON_PATH)/configs/vintf/manifest_canoe.xml
+endif
 
 # WiFi
 BOARD_WLAN_DEVICE := qcwcn

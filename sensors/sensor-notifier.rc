@@ -1,0 +1,9 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+service vendor.sensor-notifier /vendor/bin/sensor-notifier
+    class main
+    user system
+    group system

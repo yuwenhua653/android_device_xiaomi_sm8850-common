@@ -1,0 +1,2 @@
+# The OS4 UDFPS handler updates fod_press_status on pointer down and up.
+allow hal_fingerprint_default vendor_sysfs_sensors:file { open write };

@@ -1,0 +1,26 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_binary {
+    name: "sensor-notifier",
+    vendor: true,
+
+    init_rc: ["sensor-notifier.rc"],
+
+    srcs: [
+        "main.cpp",
+        "notifiers/AodNotifier.cpp",
+        "SensorNotifier.cpp",
+    ],
+
+    local_include_dirs: ["include"],
+
+    shared_libs: [
+        "android.frameworks.sensorservice-V1-ndk",
+        "android.hardware.sensors-V3-ndk",
+        "libbase",
+        "libbinder_ndk",
+    ],
+}

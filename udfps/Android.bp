@@ -7,12 +7,17 @@
 cc_library {
     name: "libudfpshandler",
     vendor: true,
-    srcs: ["UdfpsHandler.cpp"],
+    srcs: select(soong_config_variable("xiaomi_sm8850", "target"), {
+        "myron": ["UdfpsHandlerMyron.cpp"],
+        default: ["UdfpsHandler.cpp"],
+    }),
     include_dirs: ["frameworks/native/include"],
     shared_libs: [
         "libbase",
-        "libsensorndkbridge",
-    ],
+    ] + select(soong_config_variable("xiaomi_sm8850", "target"), {
+        "myron": [],
+        default: ["libsensorndkbridge"],
+    }),
     static_libs: [
         "android.hardware.biometrics.fingerprint-V4-ndk",
     ],

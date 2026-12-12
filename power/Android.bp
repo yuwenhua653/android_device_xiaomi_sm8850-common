@@ -2,9 +2,10 @@ cc_library_static {
     name: "libpowermode-ext-xiaomi",
     defaults: ["android.hardware.power-ndk_shared"],
     vendor: true,
-    srcs: [
-        "power-mode.cpp",
-    ],
+    srcs: select(soong_config_variable("xiaomi_sm8850", "target"), {
+        "myron": ["power-mode-myron.cpp"],
+        default: ["power-mode.cpp"],
+    }),
     shared_libs: [
         "libbase",
     ],

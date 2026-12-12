@@ -1,0 +1,15 @@
+/(odm|vendor/odm)/firmware_oemvm(/.*)?    u:object_r:vendor_vm_file:s0
+/(odm|vendor/odm)/firmware_qtvm(/.*)?     u:object_r:vendor_vm_file:s0
+/odm/lib(64)?/libSNPE\.so                       u:object_r:same_process_hal_file:s0
+/odm/lib(64)?/libSnpeHtpV81Stub\.so             u:object_r:same_process_hal_file:s0
+/odm/lib(64)?/rfsa/adsp/libSnpeHtpV81Skel\.so   u:object_r:same_process_hal_file:s0
+/odm/lib64/libcamxexternalformatutils\.so u:object_r:same_process_hal_file:s0
+/(odm|vendor/odm)/bin/hw/android\.hardware\.gnss-aidl-service-qti    u:object_r:vendor_hal_gnss_qti_exec:s0
+/(odm|vendor/odm)/bin/tee-supplicant            u:object_r:tee_exec:s0
+/data/vendor/mitee(/.*)?                        u:object_r:mitee_data_file:s0
+/dev/tee0                                       u:object_r:mitee_client_device:s0
+/dev/teepriv0                                   u:object_r:mitee_client_device:s0
+/mnt/vendor/persist/mitee/data(/.*)?            u:object_r:mitee_sfs_file:s0
+/(vendor|system/vendor)/bin/sensor-notifier u:object_r:vendor_sensor_notifier_exec:s0
+/mnt/vendor/persist/wlan u:object_r:vendor_myron_wlan_persist_file:s0
+/mnt/vendor/persist/wlan/wlan_mac\.bin u:object_r:vendor_myron_wlan_persist_file:s0
