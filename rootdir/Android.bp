@@ -62,3 +62,17 @@ sh_binary {
     src: "bin/init.v4a.sh",
     vendor: true,
 }
+
+prebuilt_etc {
+    name: "fstab.nezha",
+    src: "etc/fstab.nezha",
+    filename: "fstab.qcom",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.nezha.rc",
+    src: "etc/init.nezha.rc",
+    sub_dir: "init",
+    vendor: true,
+}

@@ -1,0 +1,2 @@
+persist.vendor.sys.biokey_check.status u:object_r:vendor_fp_prop:s0 exact string
+persist.vendor.sys.biokey.status u:object_r:vendor_fp_prop:s0 exact string

@@ -1,0 +1,2 @@
+genfscon sysfs /devices/virtual/tas25xx_dev/cmd/iv_vbat u:object_r:vendor_nezha_speaker_status:s0
+genfscon sysfs /devices/virtual/tas25xx_dev/cmd/drv_opmode u:object_r:vendor_nezha_speaker_status:s0
