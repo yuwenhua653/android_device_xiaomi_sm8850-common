@@ -290,8 +290,9 @@ else:
         ): blob_fixup()
             .add_needed('libaudioutils_shim.so')
             .add_needed('libbluetooth_audio_session_aidl_shim.so'),
+        # Myron OS4 already links libaudiobase directly.
         'system_ext/lib64/libwfdmmsrc_system.so': blob_fixup()
-            .replace_needed('libaudioclient.so', 'libaudiobase.so'),
+            .remove_needed('libaudioclient.so'),
         'system_ext/lib64/libwfdservice.so': blob_fixup()
             .add_needed('libaudiobase.so')
             .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V5-cpp.so'),

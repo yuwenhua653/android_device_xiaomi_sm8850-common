@@ -183,6 +183,7 @@ vendor/lib64/libmisight.so;RECOVERY_AVAILABLE
 vendor/lib64/libmisops.so
 vendor/lib64/libmisoundfx_aosp_aidl_ext.so;SYMLINK=vendor/lib64/soundfx/libmisoundfx_aosp_aidl.so
 vendor/lib64/libmisoundsa_multichannel.so
+vendor/lib64/libmisoundsa_pad.so
 vendor/lib64/libmisoundsa_sve.so
 vendor/lib64/libpal_net_if.so
 vendor/lib64/libpal_sounddose.so
@@ -1663,7 +1664,7 @@ vendor/lib64/vendor.qti.snapdragonServices-V2-ndk.so
 vendor/lib64/vendor.qti.snapdragonServices.qape-V1-ndk.so
 
 # Soter
-mi_ext/product/app/SoterService/SoterService.apk:product/app/SoterService/SoterService.apk
+product/app/SoterService/SoterService.apk
 vendor/bin/hw/vendor.qti.hardware.soter-service
 vendor/bin/vendor.qti.hardware.soter-provision
 vendor/etc/init/vendor.qti.hardware.soter-service.rc
