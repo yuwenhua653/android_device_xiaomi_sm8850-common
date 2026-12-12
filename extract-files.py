@@ -5,6 +5,7 @@
 #
 
 import os
+from pathlib import Path
 
 from extract_utils.fixups_blob import (
     blob_fixup,
@@ -128,10 +129,19 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V5-cpp.so'),
 }  # fmt: skip
 
-# C1/C2: Keep the current K90PM default; select reviewed nezha extraction rules explicitly.
-nezha_profile = os.environ.get('XIAOMI_BLOB_PROFILE')
-nezha_stock307 = False
-if nezha_profile in ('nezha-stock307', 'nezha-stock407'):
+# Use a fixed directory map. ExtractUtils cleans vendor_path before extracting.
+PROFILE_DIRS = {
+    'default': 'myron',
+    'myron': 'myron',
+    'nezha-stock407': 'nezha',
+    'nezha-stock307': 'nezha-stock307',
+}
+profile = os.environ.get('XIAOMI_BLOB_PROFILE', 'myron')
+if profile not in PROFILE_DIRS:
+    raise ValueError(f'Unknown XIAOMI_BLOB_PROFILE: {profile!r}')
+
+is_nezha = profile in ('nezha-stock307', 'nezha-stock407')
+if is_nezha:
     blob_fixups: blob_fixups_user_type = {
         'system_ext/etc/init/qspa_system.rc': blob_fixup()
             .regex_replace(r'\$\{ro\.boot\.vendor\.qspa:-default\}', 'default'),
@@ -227,23 +237,18 @@ if nezha_profile in ('nezha-stock307', 'nezha-stock407'):
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v36.so') \
         .replace_needed('android.hardware.graphics.common-V6-ndk.so', 'android.hardware.graphics.common-V7-ndk.so')
 
-    # C1/C2: Preserve the old profile while selecting an independent OS4 list.
-    nezha_profile = os.environ.get('XIAOMI_BLOB_PROFILE')
-    nezha_stock307 = nezha_profile in ('nezha-stock307', 'nezha-stock407')
-
-    if nezha_stock307:
-        namespace_imports.append('vendor/xiaomi/nezha')
-        namespace_imports.append('device/xiaomi/nezha')
-        blob_fixups['system_ext/lib64/libwfdnative.so'] = blob_fixup() \
-            .add_needed('libnezha_wfd_input_shim.so')
-        blob_fixups['system_ext/lib64/libwfdmmsrc_system.so'] = blob_fixup() \
-            .replace_needed('libaudioclient.so', 'libaudiobase.so') \
-            .add_needed('libgui_shim.so')
-        lib_fixups['vendor.qti.qccvndhal_aidl-V2-ndk'] = lib_fixup_vendor_suffix
-        lib_fixups['vendor.qti.hardware.wifidisplaysession_aidl-V1-ndk'] = lib_fixup_vendor_suffix
+    namespace_imports.append('vendor/xiaomi/nezha')
+    namespace_imports.append('device/xiaomi/nezha')
+    blob_fixups['system_ext/lib64/libwfdnative.so'] = blob_fixup() \
+        .add_needed('libnezha_wfd_input_shim.so')
+    blob_fixups['system_ext/lib64/libwfdmmsrc_system.so'] = blob_fixup() \
+        .replace_needed('libaudioclient.so', 'libaudiobase.so') \
+        .add_needed('libgui_shim.so')
+    lib_fixups['vendor.qti.qccvndhal_aidl-V2-ndk'] = lib_fixup_vendor_suffix
+    lib_fixups['vendor.qti.hardware.wifidisplaysession_aidl-V1-ndk'] = lib_fixup_vendor_suffix
 
     # C2: Remove only services whose executables are absent in the exact stock407 dump.
-    if nezha_profile == 'nezha-stock407':
+    if profile == 'nezha-stock407':
         blob_fixups['system_ext/etc/init/wfdservice.rc'] = blob_fixup() \
             .regex_replace(r'(?ms)^service wfdservice /system_ext/bin/wfdservice\n.*?(?=^(?:service|on) |\Z)', '') \
             .regex_replace(r'(?ms)^on property:vendor\.wfdservice=(?:enable|disable)\n.*?(?=^(?:service|on) |\Z)', '')
@@ -251,12 +256,9 @@ if nezha_profile in ('nezha-stock307', 'nezha-stock407'):
             .regex_replace(r'(?m)^    onrestart restart displayfeature\n', '') \
             .regex_replace(r'(?ms)^service displayfeature /vendor/bin/displayfeature\n.*?(?=^(?:service|on) |\Z)', '')
 
-
-
 # BEGIN NEZHA STOCK407 PHDR REGENERATION C2
-if nezha_profile == 'nezha-stock407':
+if profile == 'nezha-stock407':
     from importlib.util import spec_from_file_location, module_from_spec
-    from pathlib import Path
     _sdm_spec = spec_from_file_location(
         'nezha_stock407_runtime_fixups', Path(__file__).with_name('stock407_runtime_fixups.py'))
     _sdm_helper = module_from_spec(_sdm_spec)
@@ -272,19 +274,41 @@ if nezha_profile == 'nezha-stock407':
 # END NEZHA STOCK407 PHDR REGENERATION C2
 
 
-module = ExtractUtilsModule(
-    'sm8850-common',
-    'xiaomi',
+class CommonVendorModule(ExtractUtilsModule):
+    def __init__(self, profile, **kwargs):
+        super().__init__('sm8850-common', 'xiaomi', **kwargs)
+        # Keep the device path and generated makefile names common to both phones.
+        subdir = Path('profiles') / PROFILE_DIRS[profile]
+        root = Path(self.vendor_path)
+        output = root / subdir
+        if output.resolve() != root.resolve() / subdir:
+            raise ValueError(f'Refusing to clean an aliased vendor profile: {output}')
+        self.vendor_path = str(output)
+        self.vendor_rel_path = (Path(self.vendor_rel_path) / subdir).as_posix()
+        self.vendor_rro_path = str(output / 'rro_overlays')
+        self.staging_only = profile == 'nezha-stock307'
+
+    def write_makefiles(self, legacy, extract_factory):
+        output = Path(self.vendor_path)
+        if self.staging_only:
+            # Keep the archived OS3 inputs out of Soong and Kati discovery.
+            (output / '.find-ignore').touch()
+        super().write_makefiles(legacy, extract_factory)
+        if self.staging_only:
+            for name in ('Android.bp', 'Android.mk'):
+                (output / name).replace(output / (name + '.in'))
+
+
+module = CommonVendorModule(
+    profile,
     blob_fixups=blob_fixups,
     lib_fixups=lib_fixups,
     namespace_imports=namespace_imports,
-    skip_main_proprietary_file=nezha_stock307,
+    skip_main_proprietary_file=is_nezha,
 )
 
-if nezha_stock307:
-    module.add_proprietary_file(
-        'proprietary-files-nezha-stock407.txt' if nezha_profile == 'nezha-stock407'
-        else 'proprietary-files-nezha-stock307.txt')
+if is_nezha:
+    module.add_proprietary_file(f'proprietary-files-{profile}.txt')
 
 if __name__ == '__main__':
     utils = ExtractUtils.device(module)

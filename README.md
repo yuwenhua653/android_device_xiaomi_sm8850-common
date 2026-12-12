@@ -21,9 +21,10 @@ The Evolution X product is `lineage_nezha`. It uses blobs from the Chinese
 `OS4.0.7.0.XPACNXM` release and builds the kernel, DTBs, DTBO and modules
 from source by default.
 
-Use `lineage-24.0` for the following four shared projects.
+Use `lineage-24.0` for the following five shared projects.
 
 - `device/xiaomi/sm8850-common`
+- `vendor/xiaomi/sm8850-common`
 - `kernel/xiaomi/sm8850`
 - `kernel/xiaomi/sm8850-modules`
 - `kernel/xiaomi/sm8850-devicetrees`
@@ -33,10 +34,13 @@ uses the branch name `nazha`. The device codename is `nezha`.
 Keep the matching Xiaomi hardware, vendor and MIUI Camera projects in the
 ROM checkout. When extracting common blobs for this device, set
 `XIAOMI_BLOB_PROFILE=nezha-stock407` for that invocation only. Leave the
-variable unset for Myron.
+variable unset for Myron. Both profiles live in `vendor/xiaomi/sm8850-common/profiles/`.
+Use the updated device extraction scripts to refresh one profile at a time.
+The Myron checkout requires Git LFS. The device vendor and Nezha camera
+projects must import their matching profile namespaces.
 
 Roomservice skips paths that are already listed in a manifest. After
-running it, check the four shared project revisions in your manifest and
+running it, check the five shared project revisions in your manifest and
 set them to `lineage-24.0` before syncing.
 
 ```sh
@@ -45,7 +49,7 @@ repo manifest -o -
 ```
 
 ```sh
-repo sync -c -j3 device/xiaomi/sm8850-common kernel/xiaomi/sm8850 kernel/xiaomi/sm8850-modules kernel/xiaomi/sm8850-devicetrees
+repo sync -c -j3 device/xiaomi/sm8850-common vendor/xiaomi/sm8850-common kernel/xiaomi/sm8850 kernel/xiaomi/sm8850-modules kernel/xiaomi/sm8850-devicetrees
 ```
 
 From the ROM root, use the release configured for your checkout.
