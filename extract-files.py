@@ -233,6 +233,13 @@ else:
     }
 
     blob_fixups: blob_fixups_user_type = {
+        'odm/etc/init/tee-supplicant.rc': blob_fixup()
+            .regex_replace(r'(?m)^    chmod 0666 /dev/kmsg\n', '')
+            .regex_replace(
+                r'(?m)^(?:#.*\n)?on firmware_mounts_complete[ \t]*\n',
+                'on property:vendor.myron.mitee.nodes=1\n',
+            )
+            .regex_replace(r'(?m)^    setprop vendor\.teefs_state ready\n*', ''),
         'vendor/bin/wfdhdcphalservice': blob_fixup()
             .add_needed('libwfdhdcp_persist.so'),
         'vendor/etc/init/vppservice.rc': blob_fixup()

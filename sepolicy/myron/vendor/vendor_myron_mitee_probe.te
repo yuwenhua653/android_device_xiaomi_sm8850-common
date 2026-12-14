@@ -1,0 +1,7 @@
+type vendor_myron_mitee_probe, domain;
+type vendor_myron_mitee_probe_exec, exec_type, file_type, vendor_file_type;
+
+init_daemon_domain(vendor_myron_mitee_probe)
+allow vendor_myron_mitee_probe mitee_client_device:chr_file getattr;
+set_prop(vendor_myron_mitee_probe, vendor_myron_mitee_nodes_prop)
+get_prop(vendor_init, vendor_myron_mitee_nodes_prop)

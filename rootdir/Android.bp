@@ -76,3 +76,10 @@ prebuilt_etc {
     sub_dir: "init",
     vendor: true,
 }
+
+cc_binary {
+    name: "myron-mitee-probe",
+    srcs: ["myron-mitee-probe.cpp"],
+    shared_libs: ["libbase"],
+    vendor: true,
+}

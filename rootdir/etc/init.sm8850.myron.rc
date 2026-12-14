@@ -28,5 +28,16 @@ on boot
     chown system system /sys/class/touch/touch_dev/fod_press_status
     chmod 0660 /sys/class/touch/touch_dev/fod_press_status
 
+# MiTEE nodes may appear late. Retry once at boot completion without polling.
+service myron-mitee-probe /vendor/bin/myron-mitee-probe
+    user system
+    group system
+    disabled
+    oneshot
+
+on firmware_mounts_complete
+    start myron-mitee-probe
+
 on property:sys.boot_completed=1
+    start myron-mitee-probe
     setprop vendor.powerhal.init 1

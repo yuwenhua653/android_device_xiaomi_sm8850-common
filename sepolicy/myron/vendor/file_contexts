@@ -13,3 +13,4 @@
 /(vendor|system/vendor)/bin/sensor-notifier u:object_r:vendor_sensor_notifier_exec:s0
 /mnt/vendor/persist/wlan u:object_r:vendor_myron_wlan_persist_file:s0
 /mnt/vendor/persist/wlan/wlan_mac\.bin u:object_r:vendor_myron_wlan_persist_file:s0
+/(vendor|system/vendor)/bin/myron-mitee-probe    u:object_r:vendor_myron_mitee_probe_exec:s0

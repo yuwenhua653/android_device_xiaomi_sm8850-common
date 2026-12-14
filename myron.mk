@@ -37,6 +37,9 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.sensors.xiaomi.single_tap=true \
     ro.vendor.sensors.xiaomi.udfps=true
 
+# MiTEE
+PRODUCT_PACKAGES += myron-mitee-probe
+
 # AVF
 PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.qtvm.auto.start=oemvm \

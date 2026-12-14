@@ -5,3 +5,4 @@ vendor.mitee_vm.rpmb_state            u:object_r:vendor_mitee_prop:s0 exact stri
 vendor.teefs_state                    u:object_r:vendor_mitee_prop:s0 exact string
 vendor.qvirtmgr.oemvm.status          u:object_r:vendor_mi_qvirtmgr_prop:s0 exact string
 vendor.qvirtmgr.trustedvm.status      u:object_r:vendor_mi_qvirtmgr_prop:s0 exact string
+vendor.myron.mitee.nodes              u:object_r:vendor_myron_mitee_nodes_prop:s0 exact bool
