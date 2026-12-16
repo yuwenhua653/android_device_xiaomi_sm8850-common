@@ -95,6 +95,7 @@
         {
             "Name": "sysDevicesSystemCpuBusDcvsLlcc310b7400QcomBwmonLlccPrimeMinFreq",
             "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b7400.qcom,bwmon-llcc-prime/min_freq",
+            "AllowFailure": true,
             "Values": [
                 "282000",
                 "350000",
@@ -189,6 +190,7 @@
         {
             "Name": "sysDevicesSystemCpuBusDcvsLlcc310b7400QcomBwmonLlccPrimeMaxFreq",
             "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b7400.qcom,bwmon-llcc-prime/max_freq",
+            "AllowFailure": true,
             "Values": [
                 "806000",
                 "1350000"
@@ -208,6 +210,7 @@
         {
             "Name": "sysDevicesSystemCpuBusDcvsDdrSoc:qcomMemlat:ddr:goldMinFreq",
             "Path": "/sys/devices/system/cpu/bus_dcvs/DDR/soc:qcom,memlat:ddr:gold/min_freq",
+            "AllowFailure": true,
             "Values": [
                 "547000",
                 "1353000"
@@ -279,6 +282,7 @@
         {
             "Name": "sysDevicesSystemCpuBusDcvsLlcc310b7400QcomBwmonLlccPrimeSampleMs",
             "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b7400.qcom,bwmon-llcc-prime/sample_ms",
+            "AllowFailure": true,
             "Values": [
                 "4",
                 "16",
@@ -290,6 +294,7 @@
         {
             "Name": "sysDevicesSystemCpuBusDcvsLlcc310b7400QcomBwmonLlccPrimeIoPercent",
             "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b7400.qcom,bwmon-llcc-prime/io_percent",
+            "AllowFailure": true,
             "Values": [
                 "80",
                 "200"
@@ -300,6 +305,7 @@
         {
             "Name": "sysDevicesSystemCpuBusDcvsLlcc310b7400QcomBwmonLlccPrimeHystLength",
             "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b7400.qcom,bwmon-llcc-prime/hyst_length",
+            "AllowFailure": true,
             "Values": [
                 "5",
                 "0"
@@ -310,6 +316,7 @@
         {
             "Name": "sysDevicesSystemCpuBusDcvsLlcc310b7400QcomBwmonLlccPrimeHistMemory",
             "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b7400.qcom,bwmon-llcc-prime/hist_memory",
+            "AllowFailure": true,
             "Values": [
                 "20",
                 "0"
@@ -320,6 +327,7 @@
         {
             "Name": "sysDevicesSystemCpuBusDcvsLlcc310b7400QcomBwmonLlccPrimeHystTriggerCount",
             "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b7400.qcom,bwmon-llcc-prime/hyst_trigger_count",
+            "AllowFailure": true,
             "Values": [
                 "3",
                 "0"
@@ -330,6 +338,7 @@
         {
             "Name": "sysDevicesSystemCpuBusDcvsLlcc310b3400QcomBwmonLlccGoldSampleMs",
             "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b3400.qcom,bwmon-llcc-gold/sample_ms",
+            "AllowFailure": true,
             "Values": [
                 "4",
                 "16",
@@ -341,6 +350,7 @@
         {
             "Name": "sysDevicesSystemCpuBusDcvsLlcc310b3400QcomBwmonLlccGoldIoPercent",
             "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b3400.qcom,bwmon-llcc-gold/io_percent",
+            "AllowFailure": true,
             "Values": [
                 "120",
                 "200"
@@ -351,6 +361,7 @@
         {
             "Name": "sysDevicesSystemCpuBusDcvsLlcc310b3400QcomBwmonLlccGoldHystLength",
             "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b3400.qcom,bwmon-llcc-gold/hyst_length",
+            "AllowFailure": true,
             "Values": [
                 "5",
                 "0"
@@ -361,6 +372,7 @@
         {
             "Name": "sysDevicesSystemCpuBusDcvsLlcc310b3400QcomBwmonLlccGoldHistMemory",
             "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b3400.qcom,bwmon-llcc-gold/hist_memory",
+            "AllowFailure": true,
             "Values": [
                 "20",
                 "0"
@@ -371,6 +383,7 @@
         {
             "Name": "sysDevicesSystemCpuBusDcvsLlcc310b3400QcomBwmonLlccGoldHystTriggerCount",
             "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b3400.qcom,bwmon-llcc-gold/hyst_trigger_count",
+            "AllowFailure": true,
             "Values": [
                 "3",
                 "0"
@@ -411,6 +424,7 @@
         {
             "Name": "sysDevicesSystemCpuBusDcvsDdr31091000QcomBwmonDdrSampleMs",
             "Path": "/sys/devices/system/cpu/bus_dcvs/DDR/31091000.qcom,bwmon-ddr/sample_ms",
+            "AllowFailure": true,
             "Values": [
                 "4",
                 "33"
@@ -421,6 +435,7 @@
         {
             "Name": "sysDevicesSystemCpuBusDcvsDdr31091000QcomBwmonDdrIoPercent",
             "Path": "/sys/devices/system/cpu/bus_dcvs/DDR/31091000.qcom,bwmon-ddr/io_percent",
+            "AllowFailure": true,
             "Values": [
                 "120",
                 "200"
@@ -431,6 +446,7 @@
         {
             "Name": "sysDevicesSystemCpuBusDcvsDdr31091000QcomBwmonDdrAbScale",
             "Path": "/sys/devices/system/cpu/bus_dcvs/DDR/31091000.qcom,bwmon-ddr/ab_scale",
+            "AllowFailure": true,
             "Values": [
                 "70",
                 "50"
@@ -441,6 +457,7 @@
         {
             "Name": "sysDevicesSystemCpuBusDcvsDdr31091000QcomBwmonDdrHystLength",
             "Path": "/sys/devices/system/cpu/bus_dcvs/DDR/31091000.qcom,bwmon-ddr/hyst_length",
+            "AllowFailure": true,
             "Values": [
                 "5",
                 "0"
@@ -451,6 +468,7 @@
         {
             "Name": "sysDevicesSystemCpuBusDcvsDdr31091000QcomBwmonDdrHistMemory",
             "Path": "/sys/devices/system/cpu/bus_dcvs/DDR/31091000.qcom,bwmon-ddr/hist_memory",
+            "AllowFailure": true,
             "Values": [
                 "20",
                 "0"
@@ -461,6 +479,7 @@
         {
             "Name": "sysDevicesSystemCpuBusDcvsDdr31091000QcomBwmonDdrHystTriggerCount",
             "Path": "/sys/devices/system/cpu/bus_dcvs/DDR/31091000.qcom,bwmon-ddr/hyst_trigger_count",
+            "AllowFailure": true,
             "Values": [
                 "3",
                 "0"
@@ -471,6 +490,7 @@
         {
             "Name": "sysDevicesSystemCpuBusDcvsLlcc310b3400QcomBwmonLlccGoldAbScale",
             "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b3400.qcom,bwmon-llcc-gold/ab_scale",
+            "AllowFailure": true,
             "Values": [
                 "70",
                 "50"
@@ -481,6 +501,7 @@
         {
             "Name": "sysDevicesSystemCpuBusDcvsLlcc310b7400QcomBwmonLlccPrimeAbScale",
             "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b7400.qcom,bwmon-llcc-prime/ab_scale",
+            "AllowFailure": true,
             "Values": [
                 "70",
                 "50"
@@ -511,6 +532,7 @@
         {
             "Name": "sysDevicesSystemCpuBusDcvsDdr31091000QcomBwmonDdrMinFreq",
             "Path": "/sys/devices/system/cpu/bus_dcvs/DDR/31091000.qcom,bwmon-ddr/min_freq",
+            "AllowFailure": true,
             "Values": [
                 "547000",
                 "1353000"

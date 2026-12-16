@@ -1,3 +1,6 @@
+# libperfmgr registers a skin temperature callback with the Thermal HAL.
+hal_client_domain(hal_power_default, hal_thermal)
+
 # libperfmgr must traverse /proc/sys/walt before writing scheduler hints.
 allow hal_power_default proc_sched:dir search;
 allow hal_power_default proc_sched:file rw_file_perms;
