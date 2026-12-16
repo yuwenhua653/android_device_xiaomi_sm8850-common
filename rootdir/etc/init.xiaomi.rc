@@ -41,6 +41,6 @@ on post-fs-data
     chmod 0660 /sys/class/xm_power/charger/wls_rev_charge/reverse_chg_mode
     chmod 0660 /sys/class/xm_power/charger/smart_charge/smart_night
 
-on property:sys.boot_completed=1
-    # Set thermal mode to mgame
+on property:sys.boot_completed=1 && property:ro.product.vendor.device=nezha
+    # Keep Nezha policy. Myron uses the Power HAL for foreground scenes.
     write /sys/devices/virtual/thermal/thermal_message/sconfig 19

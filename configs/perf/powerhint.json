@@ -598,6 +598,18 @@
             ],
             "DefaultIndex": 0,
             "ResetOnInit": true
+        },
+        {
+            "Name": "MyronThermalScene",
+            "Path": "/sys/devices/virtual/thermal/thermal_message/sconfig",
+            "Values": [
+                "15",
+                "19",
+                "0"
+            ],
+            "DefaultIndex": 2,
+            "ResetOnInit": true,
+            "AllowFailure": true
         }
     ],
     "Actions": [
@@ -1259,6 +1271,30 @@
             "PowerHint": "EXPENSIVE_RENDERING",
             "Node": "sysClassKgslKgsl3d0MinClockMhz",
             "Value": "342",
+            "Duration": 0
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "MyronThermalScene",
+            "Value": "15",
+            "Duration": 0
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "MyronThermalScene",
+            "Value": "15",
+            "Duration": 0
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "MyronThermalScene",
+            "Value": "15",
+            "Duration": 0
+        },
+        {
+            "PowerHint": "GAME",
+            "Node": "MyronThermalScene",
+            "Value": "19",
             "Duration": 0
         }
     ]

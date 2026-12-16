@@ -8,3 +8,4 @@ genfscon sysfs /devices/virtual/touch/touch_dev/fod_press_status u:object_r:vend
 genfscon sysfs /devices/platform/soc/1ac0000.qcom,qupv3_4_geni_se/1a80000.spi/spi_master/spi19/spi19.0/wakeup u:object_r:sysfs_wakeup:s0
 genfscon proc /mitee_log u:object_r:proc_mitee_log:s0
 genfscon proc /mitee_log_key u:object_r:proc_mitee_log:s0
+genfscon sysfs /devices/virtual/thermal/thermal_message/sconfig u:object_r:vendor_sysfs_myron_thermal_scene:s0
