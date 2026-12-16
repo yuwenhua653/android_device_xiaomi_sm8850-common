@@ -242,10 +242,15 @@ else:
             .regex_replace(r'(?m)^    setprop vendor\.teefs_state ready\n*', ''),
         'vendor/bin/wfdhdcphalservice': blob_fixup()
             .add_needed('libwfdhdcp_persist.so'),
+        # Let the declared VPP AIDL client start the service on demand.
+        # Normalize both stock and previously extracted Myron copies.
         'vendor/etc/init/vppservice.rc': blob_fixup()
-            .regex_replace(r'(\n[ \t]*)oneshot', r'\1oneshot\1disabled')
-            .add_line_if_missing('on property:init.svc.vendor.cdsprpcd=running')
-            .add_line_if_missing('    start vendor.vppservice'),
+            .regex_replace(r'(?m)^    oneshot\n    disabled\n', '    oneshot\n')
+            .regex_replace(r'(?m)^    # disabled$', '    disabled')
+            .regex_replace(
+                r'(?m)^on property:init\.svc\.vendor\.cdsprpcd=running\n    start vendor\.vppservice\n?',
+                '',
+            ),
         'system_ext/etc/init/qspa_system.rc': blob_fixup()
             .regex_replace(r'\$\{ro\.boot\.vendor\.qspa:-default\}', 'default'),
         (

@@ -1,0 +1,2 @@
+# The ramdump service checks for the BSP log directory before a dump.
+allow vendor_subsystem_ramdump vendor_bsp_data_log_file:dir getattr;
